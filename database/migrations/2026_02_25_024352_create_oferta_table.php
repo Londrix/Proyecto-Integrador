@@ -37,7 +37,7 @@ return new class extends Migration
 
   
 
-            $table->unsignedBigInteger('empresa_id'); 
+            $table->unsignedBigInteger('id_empresa');
 
   
 
@@ -47,9 +47,9 @@ return new class extends Migration
 
             // Llave foránea (si existe tabla empresa) 
 
-            $table->foreign('empresa_id') 
+            $table->foreign('id_empresa') 
 
-                  ->references('id') 
+                  ->references('id_empresa') 
 
                   ->on('empresa') 
 

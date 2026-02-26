@@ -1,27 +1,27 @@
 # Simulador de Negocios (Proyecto Integrador)
 
-##### Plataforma web interactiva que simula la toma de decisiones empresariales.
+Plataforma web interactiva que simula la toma de decisiones empresariales.
 
 ## Instalación
-#####1. Clonar repositorio
+##### 1. Clonar repositorio
   git clone URL
 ##### 2. Instalar dependencias
    composer install
-#####3. Configurar archivo .env
+##### 3. Configurar archivo .env
    cp .env.example .env
-#####4. Generar key
+##### 4. Generar key
    php artisan key:generate
-#####5. Migrar base de datos
+##### 5. Migrar base de datos
    php artisan migrate
-#####6. Levantar servidor
+##### 6. Levantar servidor
    php artisan serve
 
-##Comando básicos de git.
-##### git init
+## Comando básicos de git.
+#####  git init
 Inicializa un nuevo repositorio git.
-##### git clone url-del-repo
+#####  git clone url-del-repo
 Clona un repositorio desde una URL
-##### git status
+#####  git status
 Muestra el estado de los cambios 
 ##### git add (archivo) o git add .
 Añade los cambios al área de preparación. 

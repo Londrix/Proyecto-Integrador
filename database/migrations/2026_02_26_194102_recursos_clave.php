@@ -21,7 +21,7 @@ return new class extends Migration
 
             //llave foranea a la tabla empresa
             $table->unsignedBigInteger("id_empresa");
-            $table->foreign("id_empresa")->references("id")->on("empresa");
+            $table->foreign("id_empresa")->references("id_empresa")->on("empresa");
         });
     }
 

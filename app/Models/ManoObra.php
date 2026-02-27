@@ -24,10 +24,9 @@ class ManoObra extends Model
         'oferta_id',
     ];
 
-    /**
-     * Relación: Mano de Obra pertenece a una Oferta.
-     * * @return BelongsTo
-     */
+    
+      @return BelongsTo
+     
     public function oferta(): BelongsTo
     {
         // Parametros: (Modelo Relacionado, llave_foranea_local, llave_en_tabla_oferta)

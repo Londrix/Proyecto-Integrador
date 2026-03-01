@@ -31,8 +31,9 @@ class Usuario extends Model
     ];
 
     
-    public function empresa()
+
+    public function usuario()
     {
-        return $this->belongsTo(Empresa::class, 'id_empresa', 'id_empresa');
+        return $this->hasMany(Usuario::class, 'id_empresa', 'id_empresa');
     }
 }

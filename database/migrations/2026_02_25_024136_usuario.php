@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\Rules\Unique;
 
 return new class extends Migration
 {
@@ -18,13 +19,11 @@ return new class extends Migration
             $table->string("apellido_paterno",200);
             $table->string("apellido_materno",200);
             $table->integer("edad");
-            $table->string("correo", 200);
+            $table->string("correo", 200)->unique();
             $table->string("telefono", 200);
             $table->string("password", 200);
 
-            //llave foranea a la tabla empresa
-            $table->unsignedBigInteger("id_empresa");
-            $table->foreign("id_empresa")->references("id_empresa")->on("empresa");
+            
         });
     }
 
@@ -33,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists("usuario");
     }
 };

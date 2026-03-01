@@ -13,7 +13,6 @@ class ManoObra extends Model
     
     protected $table = 'mano_obra';
 
-    
     protected $primaryKey = 'id_mano_obra';
 
    
@@ -21,11 +20,10 @@ class ManoObra extends Model
         'horas_trabajo',
         'costo_hora',
         'subtotal',
-        'oferta_id',
+        'id_oferta',
     ];
 
     
-      @return BelongsTo
      
     public function oferta(): BelongsTo
     {

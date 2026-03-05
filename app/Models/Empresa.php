@@ -12,7 +12,8 @@ class Empresa extends Model
     protected $primaryKey = 'id_empresa';
     protected $fillable = [
         'nombre',
-        'giro'
+        'giro',
+        'id_usuario'
     ];
 
     public function usuario()

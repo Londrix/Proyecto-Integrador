@@ -26,8 +26,7 @@ class Usuario extends Model
         'edad',
         'correo',
         'telefono',
-        'password',
-        'id_empresa'
+        'password'
     ];
 
     

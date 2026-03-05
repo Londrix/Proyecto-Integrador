@@ -16,6 +16,7 @@ class EmpresaFactory extends Factory
         return [
             'nombre' => $this->faker->company(),
             'giro' => $this->faker->randomElement(['Comercial', 'Industrial', 'Servicios']),
+            'id_usuario' => $this->faker->numberBetween(1, 20),
         ];
     }
 }

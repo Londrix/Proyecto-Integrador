@@ -20,6 +20,6 @@ class Empresa extends Model
     {
         return $this->hasMany(Usuario::class, 'id_empresa', 'id_empresa');
     }
-    public $timestamps = false;
+    public $timestamps = true;
 
 }

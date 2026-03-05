@@ -9,14 +9,6 @@ class EmpresaSeeder extends Seeder
 {
     public function run(): void
     {
-        Empresa::create([
-            'nombre' => 'Constructora del Norte',
-            'giro' => 'Construcción'
-        ]);
-
-        Empresa::create([
-            'nombre' => 'Tecnologías Laguna',
-            'giro' => 'Software'
-        ]);
+        Empresa::factory()->count(20)->create();
     }
 }

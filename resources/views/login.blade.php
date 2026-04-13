@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="{{ asset('/login.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 <body>
     <div class = "main-container">
         <div class="logo-container">
-            <img src="{{ asset('/logo_azzienda.png') }}" alt="Logo">
+            <img src="{{ asset('images/logo_azzienda.png') }}" alt="Logo">
             <h2>Azzienda</h2>
         </div>
 
@@ -37,14 +37,14 @@
                     <input type="password" name="password" id="password" required>
 
                     <!-- Icono mostrar -->
-                    <img src="icons/eye-solid-full.svg" 
+                    <img src="{{ asset('icons/eye-solid-full.svg') }}" 
                         id="eyeOpen" 
                         class="toggle-password"
                         alt="Mostrar contraseña"
                         tabindex="0">
 
                     <!-- Icono ocultar -->
-                    <img src="icons/eye-slash-solid-full.svg" 
+                    <img src="{{ asset('icons/eye-slash-solid-full.svg') }}" 
                         id="eyeClose" 
                         class="toggle-password" 
                         alt="Ocultar contraseña"

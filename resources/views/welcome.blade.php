@@ -4,87 +4,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Azzienda</title>
+
     <link rel="stylesheet" href="{{ asset('css/welcome.css') }}">
+
+    <!-- Tipografía igual que login -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
+<div class="main-container">
+
     <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="logo">
-            <span class="logo-text">Azzienda: de idea a empresa</span>
+    <header class="navbar-container">
+        <div class="logo-container">
+            <img src="">
+            <span class="logo-text">Azzienda</span>
         </div>
 
-        <div class="nav-buttons">
-            <p>
-                <!--Esta parte se quedara asi por mientras, pero se planea que el boton 
-                de iniciar sesion redirija a la pagina de login y el de registrarse a la pagina de registro-->
-                Iniciar Sesión
-                Registrarse
-            </p>
-        </div>
+        <nav class="nav-container">
+            <a href="#">Iniciar Sesión</a>
+            <a href="#">Registrarse</a>
+        </nav>
     </header>
 
 
     <!-- HERO -->
-    <section class="hero">
-        <div class="overlay">
-            <div class="hero-text">
-                <h2>“Convierte tus ideas en negocios reales”</h2>
+    <section class="hero-container" 
+        style="background-image: url('{{ asset('images/hero-image.jpg') }}');">
+        
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Convierte tus ideas en negocios reales</h1>
                 <p>Simula, decide y crece sin arriesgar dinero.</p>
             </div>
         </div>
     </section>
 
 
-    <!-- QUIENES SOMOS -->
-    <section class="about">
-        <h2>¿Quiénes somos?</h2>
-        <p>
-            “Azzienda es un simulador que te enseña a tomar decisiones reales.”
-            Analiza costos, ajusta precios y descubre la rentabilidad de tu próximo gran proyecto.
-        </p>
-
-       <!--Aqui se pondra luego la parte de botones que lleven al login y al registro pero se agregaran luego, por ahora se quedara asi-->
-        <div class="about-buttons">
+    <!-- ABOUT -->
+    <section class="about-container">
+        <div class="about-content">
+            <h2>¿Quiénes somos?</h2>
             <p>
-                Iniciar Sesión
-                Registrarse
+                Azzienda es un simulador que te enseña a tomar decisiones reales.
+                Analiza costos, ajusta precios y descubre la rentabilidad de tu próximo proyecto.
             </p>
+
+            <div class="about-actions">
+                <a href="#" class="btn-primary">Iniciar Sesión</a>
+                <a href="#" class="btn-secondary">Registrarse</a>
+            </div>
         </div>
     </section>
 
 
     <!-- FEATURES -->
-    <section class="features">
-        <div class="features-box">
-            <h3>“Todo lo que necesitas para entender tu negocio”</h3>
+    <section class="features-container">
+        <div class="features-content">
 
-            <ul>
-                <li>Proyecta tus ganancias: Visualiza el retorno de inversión antes del primer gasto.</li>
-                <li>Domina tus decisiones: Entiende cómo cada elección cambia el destino de tu empresa.</li>
-                <li>Aprende en tiempo real: Mejora tu estrategia con datos precisos, no con suposiciones.</li>
-            </ul>
+            <h3>Todo lo que necesitas para entender tu negocio</h3>
+
+            <div class="features-grid">
+
+                <div class="feature-item">
+                    <p>Proyecta tus ganancias y visualiza el retorno antes del primer gasto.</p>
+                </div>
+
+                <div class="feature-item">
+                    <p>Entiende cómo cada decisión afecta el destino de tu empresa.</p>
+                </div>
+
+                <div class="feature-item">
+                    <p>Mejora tu estrategia con datos reales, no con suposiciones.</p>
+                </div>
+
+            </div>
         </div>
     </section>
 
 
     <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-left">
+    <footer class="footer-container">
+
+        <div class="footer-section">
             <h4>Azzienda</h4>
             <p>Políticas y privacidad</p>
             <p>Términos y condiciones</p>
         </div>
 
-        <div class="footer-center">
+        <div class="footer-section">
             <h4>Contacto</h4>
             <p>soporte@azzienda.com</p>
         </div>
 
-        <div class="footer-right">
+        <div class="footer-section">
             <p>2026 ©</p>
         </div>
+
     </footer>
+
+</div>
 
 </body>
 </html>

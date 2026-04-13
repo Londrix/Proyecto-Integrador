@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Diseno.css">
+  <title>Azzienda</title>
+</head>
+<body>
+
+  
+<div class="app">
+
+  <aside class="sidebar">
+    <div>
+      <h2>Azzenda</h2>
+      <p>🏠 Inicio</p>
+      <p>🏢 Empresas</p>
+      <p>⚙️ Ajustes</p>
+    </div>
+    <div>👤</div>
+  </aside>
+
+  <main class="main">
+
+    <button class="btn-save">Guardar progreso</button>
+
+    <div class="card">
+
+      <div class="header">
+        <h3>¿Qué has decidido?</h3>
+        <p>
+          Ahora que ya exploraste nuestras sugerencias (o tal vez ya tenías algo en mente)...
+          ¡Cuéntanos! ¿Qué idea tienes?
+        </p>
+      </div>
+
+      <form action="{{ route('oferta.store') }}" method="POST">
+        @csrf
+
+        <div class="grid">
+
+          <div>
+            <label>Tipo de oferta</label>
+            <select name="tipo">
+              <option value="">Selecciona...</option>
+              <option value="producto">Producto</option>
+              <option value="servicio">Servicio</option>
+            </select>
+
+            <p class="help">(Menú desplegable para elegir producto o servicio)</p>
+
+            <label>Nombre</label>
+            <input type="text" name="nombre">
+          </div>
+
+          <div>
+            <label>Descripción (Opcional)</label>
+            <textarea name="descripcion"></textarea>
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="button">⬅ Anterior</button>
+          <button type="submit">Siguiente ➡</button>
+        </div>
+
+      </form>
+
+      @if(session('success'))
+        <p style="color:white; margin-top:10px;">
+          {{ session('success') }}
+        </p>
+      @endif
+
+    </div>
+
+  </main>
+
+</div>
+
+  
+</body>
+</html>

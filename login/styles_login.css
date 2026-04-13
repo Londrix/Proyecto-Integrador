@@ -54,7 +54,7 @@ body {
 /* Contenedor principal */
 .main-container {
     width: 100%;
-    max-width: 600px; /* 🔥 mantiene tu diseño pero adaptable */
+    max-width: 600px;
     display: flex;
     flex-direction: column;
     align-items: center;

@@ -1,0 +1,190 @@
+@font-face {
+  font-family: 'Inria Sans';
+  src: url('fonts/Inria_Sans/InriaSans-Regular.ttf') format('ttf'),
+       url('fonts/Inria_Sans/InriaSans-Bold.ttf') format('ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inria Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    flex-direction: column;
+}
+
+/* Logo */
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.logo-container img {
+    max-width: 80px;
+    height: auto;
+}
+
+.logo-container h2 {
+    margin: 0;
+}
+
+/* Bienvenida */
+.welcome {
+    width: 100%;
+    text-align: center;
+    padding: 8px;
+    margin-bottom: 20px;
+    background-color: #b9d902;
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+/* Contenedor principal */
+.main-container {
+    width: 100%;
+    max-width: 600px; /* 🔥 mantiene tu diseño pero adaptable */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Contenedor del formulario */
+.login-container {
+    width: 100%;
+    padding: 20px;
+    background-color: #00dee9;
+    border: solid 11px #00cad5;
+    border-radius: 10px;
+}
+
+/* Título */
+.form-title {
+    text-align: center;
+    margin: 0px 30px 15px 30px;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+/* Formulario */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0px 30px 0px 30px;
+
+}
+
+.login-form label{
+    display: flex;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.login-form input {
+    padding: 10px;
+    width: 100%;
+    border:none;
+    border-radius: 6px;
+    color: #838383;
+}
+
+.login-form input:focus {
+    padding: 10px;
+    width: 100%;
+    outline:none;
+    border-radius: 6px;
+}
+
+.login-form a {
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.login-form p {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* Botón */
+.login-form button {
+    display: block;
+    width: 60%;
+    margin: 20px auto 0;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: solid 2px #ffffff;
+    cursor: pointer;
+    transition: ease-in 0.25s;
+}
+
+.login-form button:hover {
+    background-color: #ffae00;
+    color: #ffffff;
+    transition: ease-in 0.25s;
+}
+
+/* Error */
+.error {
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .logo-container img {
+        max-width: 90px;
+    }
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+/* Iconos */
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .main-container {
+        max-width: 100%;
+    }
+
+    .welcome {
+        max-width: 100%;
+    }
+
+    .login-form {
+        margin: 0 10px;
+    }
+
+    .form-title {
+        margin: 0 20px 15px 20px;
+    }
+}

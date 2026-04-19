@@ -22,3 +22,7 @@ Route::get('/dashboard', function(){
 
 Route::get('/oferta', [OfertaController::class, 'create']);
 Route::post('/oferta', [OfertaController::class, 'store'])->name('oferta.store');
+
+Route::get('/empresa', function(){
+    return view('empresa');
+});

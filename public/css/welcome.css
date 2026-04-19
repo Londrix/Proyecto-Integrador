@@ -6,7 +6,6 @@
   font-style: normal;
 }
 
-/* RESET BÁSICO */
 * {
     margin: 0;
     padding: 0;
@@ -44,18 +43,38 @@ body {
 
 .nav-container {
     display: flex;
-    gap: 15px;
+    /*gap: 15px;*/
 }
 
 .nav-container a {
+    padding: 10px;
     text-decoration: none;
-    color: #ffffff;
+    color: #000000;
     font-size: 0.9rem;
     transition: 0.3s;
 }
 
 .nav-container a:hover {
     color: #38bdf8;
+}
+
+.header-btn-container {
+    display: flex;
+    gap: 15px;
+}
+
+/* Logo */
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.logo-container img {
+    max-width: 80px;
+    height: auto;
 }
 
 /* ================= HERO ================= */

@@ -20,14 +20,20 @@
     <!-- NAVBAR -->
     <header class="navbar-container">
         <div class="logo-container">
-            <img src="">
+            <img src="{{ asset('images/logo_azzienda.png') }}" alt="Logo Azzienda">
             <span class="logo-text">Azzienda</span>
         </div>
 
         <nav class="nav-container">
-            <a href="#">Iniciar Sesión</a>
-            <a href="#">Registrarse</a>
+            <a href="#">Inicio</a>
+            <a href="#">Contacto</a>
+        <div class="header-btn-container">
+            <a href="#" class="btn-primary">Iniciar Sesión</a>
+            <a href="#" class="btn-secondary">Registrarse</a>
+        </div>
         </nav>
+
+
     </header>
 
 

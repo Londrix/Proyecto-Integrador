@@ -58,3 +58,15 @@ Route::get('/empresas', function(){
 Route::get('/Perfil', function(){
     return view('Perfil');
 });
+
+Route::get('/calculos', function(){
+    return view('calculos');
+});
+
+Route::get('/resumen', function(){
+    return view('resumen');
+});
+
+Route::get('/calculoServicio', function(){
+    return view('calculoServicio');
+});

@@ -117,7 +117,7 @@
 
         <!-- BOTONES -->
         <div class="botones">
-            <a href="{{ route('inicio') }}" class="btn">Inicio</a>
+            <a href="{{ asset('dashboard') }}" class="btn">Inicio</a>
             <button class="btn">Guardar PDF</button>
         </div>
 

@@ -1,0 +1,135 @@
+/* RESET */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+/* LAYOUT */
+.layout {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 200px;
+    height: 100vh;
+    background: #b7d400;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 10px;
+    border-radius: 0 20px 20px 0;
+}
+
+.logo img {
+    width: 100px;
+}
+
+.menu a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.menu i {
+    margin-right: 10px;
+}
+
+.perfil {
+    text-align: center;
+    font-size: 24px;
+    color: white;
+}
+
+/* CONTENIDO */
+.contenido {
+    flex: 1;
+    padding: 30px;
+}
+
+/* CARD PRINCIPAL */
+.card {
+    background: #18c2c2;
+    border-radius: 25px;
+    padding: 25px;
+}
+
+/* HEADER */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.top h2 {
+    margin: 0;
+}
+
+.top p {
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+
+/* BOTÓN */
+.btn-crear {
+    background: #f4a300;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-crear i {
+    margin-right: 5px;
+}
+
+/* TITULO */
+.titulo {
+    background: #e6e6e6;
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* EMPRESAS */
+.empresas {
+    display: flex;
+    gap: 30px;
+}
+
+/* CARD EMPRESA */
+.empresa {
+    background: #8ed9d4;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 180px;
+    transition: transform 0.2s;
+}
+
+.empresa:hover {
+    transform: scale(1.05);
+}
+
+.empresa img {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+.empresa span {
+    display: block;
+    background: #eee;
+    padding: 8px;
+    border-radius: 10px;
+    font-weight: bold;
+}

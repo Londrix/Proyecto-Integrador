@@ -41,7 +41,7 @@
                 <div class="card">
                     <div class="card-header">Datos del producto</div>
 
-                    <form method="POST" action="{{ route('calcular') }}">
+                    <form method="POST" action="#">
                         @csrf
 
                         <div class="form-row">

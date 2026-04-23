@@ -1,0 +1,128 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #2c2c2c;
+}
+
+.container {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 180px;
+    background: #b7d600;
+    height: 100vh;
+    padding: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.triangulo {
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 30px solid #8a8a00;
+}
+
+.menu a {
+    display: block;
+    margin: 12px 0;
+    color: white;
+    text-decoration: none;
+}
+
+.user {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+.titulo {
+    color: white;
+}
+
+/* Panel */
+.panel {
+    background: #19c2c6;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.panel-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* White box */
+.panel-content {
+    background: #f3f3f3;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* Cards */
+.card {
+    background: #e6eef2;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.card-header {
+    background: #c9dde6;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* Form */
+.form-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+}
+
+.form-row input {
+    width: 220px;
+}
+
+/* Button */
+.btn-box {
+    text-align: center;
+    margin: 10px;
+}
+
+button {
+    background: #b7d600;
+    border: none;
+    padding: 7px 15px;
+    color: white;
+    border-radius: 5px;
+}
+
+/* Results */
+.results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.left, .right {
+    width: 45%;
+}
+
+.divider {
+    width: 1px;
+    height: 60px;
+    background: gray;
+}

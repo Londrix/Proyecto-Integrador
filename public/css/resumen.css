@@ -1,0 +1,71 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #9fcbd3;
+}
+
+.main {
+    padding: 20px;
+}
+
+.titulo {
+    margin-bottom: 15px;
+}
+
+/* Card principal */
+.card-principal {
+    background: #eaeaea;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Secciones */
+.seccion {
+    margin-bottom: 20px;
+}
+
+/* Grid */
+.grid-2 {
+    display: flex;
+    gap: 20px;
+}
+
+.box {
+    background: #a8d1dc;
+    padding: 15px;
+    border-radius: 5px;
+    flex: 1;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+th {
+    background: #b6d600;
+    color: white;
+}
+
+td, th {
+    padding: 5px;
+    text-align: left;
+}
+
+/* Botones */
+.botones {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn {
+    background: #b6d600;
+    padding: 8px 20px;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    border: none;
+}

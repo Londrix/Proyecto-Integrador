@@ -46,3 +46,7 @@ Route::get('/preguntas-frecuentes', function(){
 Route::get('/terminos', function(){
     return view('terminos');
 });
+
+Route::get('/editarPerfil', function(){
+    return view('editarPerfil');
+});

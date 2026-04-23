@@ -18,12 +18,12 @@
     <h2 class="logo">Azzenda</h2>
 
     <div class="menu">
-      <p>🏠 Inicio</p>
-      <p>🏢 Empresas</p>
-      <p>⚙️ Ajustes</p>
+      <a href="{{ asset('dashboard') }}"><p>🏠 Inicio</p></a>
+      <a href="{{ asset('empresas') }}"><p>🏢 Empresas</p></a>
     </div>
 
-    <div class="user">👤</div>
+    <div class="user">
+      <a href="{{ asset('Perfil') }}">👤</a></div>
   </aside>
 
   <!-- MAIN -->
@@ -58,8 +58,8 @@
 
       <!-- BOTONES -->
       <div class="actions">
-        <button onclick="anterior()">⬅ Anterior</button>
-        <button onclick="siguiente()">Siguiente ➡</button>
+        <a href="{{ asset('dashboard') }}" class="btn">⬅ Anterior</a>
+        <a href="{{ asset('oferta') }}" class="btn">Siguiente ➡</a>
       </div>
 
     </div>

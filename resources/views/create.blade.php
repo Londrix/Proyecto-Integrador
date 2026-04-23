@@ -14,11 +14,12 @@
   <aside class="sidebar">
     <div>
       <h2>Azzenda</h2>
-      <p>🏠 Inicio</p>
-      <p>🏢 Empresas</p>
-      <p>⚙️ Ajustes</p>
+      <a href="{{ asset('dashboard') }}"><p>🏠 Inicio</p></a>
+      <a href="{{ asset('empresas') }}"><p>🏢 Empresas</p></a>
     </div>
-    <div>👤</div>
+    <div>
+      <a href="{{ asset('Perfil') }}">👤</a>
+    </div>
   </aside>
 
   <main class="main">
@@ -62,8 +63,8 @@
         </div>
 
         <div class="actions">
-          <button type="button">⬅ Anterior</button>
-          <button type="submit">Siguiente ➡</button>
+          <a href="{{ asset('nombre') }}" class="btn">⬅ Anterior</a>
+          <a href="{{ asset('materiales') }}" class="btn">Siguiente ➡</a>
         </div>
 
       </form>

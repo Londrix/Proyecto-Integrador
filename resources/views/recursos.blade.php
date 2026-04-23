@@ -17,9 +17,8 @@
 
         <ul class="menu">
             <!--links-->
-            <li href="#">🏠 Inicio</li>
-            <li href="#"">🏢 Empresas</li>
-            <li href="#"">⚙️ Ajustes</li>
+            <li><a href="{{ asset('dashboard') }}">🏠 Inicio</a></li>
+            <li><a href="{{ asset('empresas') }}">🏢 Empresas</a></li>
         </ul>
 
         <div class="perfil"></div>
@@ -64,8 +63,8 @@
                 </div>
 
                 <div class="acciones">
-                    <button class="btn prev">◀ Anterior</button>
-                    <button class="btn next" onclick="window.location.href='#">Siguiente ▶</button>
+                    <a href="{{ asset('materiales') }}" class="btn">⬅ Anterior</a>
+                    <a href="{{ asset('calculoProducto') }}" class="btn">Siguiente ➡</a>
                 </div>
 
             </div>

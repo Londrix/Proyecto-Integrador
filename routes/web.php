@@ -27,8 +27,8 @@ Route::post('/dashboard', function(){
 Route::get('/oferta', [OfertaController::class, 'create']);
 Route::post('/oferta', [OfertaController::class, 'store'])->name('oferta.store');
 
-Route::get('/empresa', function(){
-    return view('empresa');
+Route::get('/nombre', function(){
+    return view('nombre');
 });
 
 Route::get('/materiales', function(){
@@ -49,4 +49,12 @@ Route::get('/terminos', function(){
 
 Route::get('/editarPerfil', function(){
     return view('editarPerfil');
+});
+
+Route::get('/empresas', function(){
+    return view('empresas');
+});
+
+Route::get('/Perfil', function(){
+    return view('Perfil');
 });

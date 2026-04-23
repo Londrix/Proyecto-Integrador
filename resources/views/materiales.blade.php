@@ -4,42 +4,49 @@
 <meta charset="UTF-8">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>Materia Prima</title>
+<script src="{{ asset('js/Materiales.js') }}"></script>
 <link rel="stylesheet" href="{{ asset('css/Materiales.css') }}">
 </head>
 <body>
-
 <div class="layout">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="logo">
             <img src="{{ asset('img/logo.png') }}">
         </div>
 
-        <ul class="menu">
-            <li href="#">🏠 Inicio</li>
-            <li href="#">🏢 Empresas</li>
-            <li href="#">⚙️ Ajustes</li>
-        </ul>
+        <nav class="menu">
+            <a href="{{ asset('dashboard') }}">🏠 Inicio</a>
+            <a href="{{ asset('empresas') }}">🏢 Empresas</a>
+        </nav>
 
-        <div class="perfil"></div>
+        <div class="perfil">
+            <a href="{{ asset('Perfil') }}">👤</a>
+        </div>
     </aside>
 
+
+    <!-- CONTENIDO -->
     <main class="contenido">
 
+        <!-- HEADER -->
         <div class="header">
-            <h2>Azzientda</h2>
-            <button class="guardar">Guardar progreso</button>
+            <h2>Azzienda</h2>
         </div>
 
-        <div class="contenedor-card">
+        <!-- CARD PRINCIPAL -->
+        <div class="card">
 
-            <div class="card">
+            <h3>Materia prima e insumos del producto</h3>
 
-                <h3>Materia prima e insumos del producto</h3>
+            <div class="info">
+                💡 Agrega los materiales que se necesitan para tu negocio.
+            </div>
 
-                <div class="info">💡 Información aquí</div>
-
-                <table id="tabla">
+            <!-- TABLA -->
+            <div class="tabla-box">
+                <table>
                     <thead>
                         <tr>
                             <th>Nombre</th>
@@ -56,24 +63,26 @@
                 </table>
 
                 <button class="agregar" onclick="agregarFila()">+ Agregar material</button>
+            </div>
 
-                <div class="total-box">
-                    Total materia prima: $<span id="totalGeneral">0</span>
-                </div>
+            <!-- TOTAL -->
+            <div class="total-box">
+                Total materia prima: $<span id="totalGeneral">0</span>
+            </div>
 
-                <div class="acciones">
-                    <button class="btn prev" onclick="window.location.href='#">◀ Anterior</button>
-                    <button class="btn next">Siguiente ▶</button>
-                </div>
-
+            <!-- BOTONES -->
+            <div class="acciones">
+                <a href="{{ asset('oferta') }}" class="btn">⬅ Anterior</a>
+                <a href="{{ asset('recursos') }}" class="btn">Siguiente ➡</a>
             </div>
 
         </div>
 
     </main>
-
 </div>
 
-<script src="{{ asset('js/Materiales.js') }}"></script>
+<script>
+    
+</script>
 </body>
 </html>

@@ -1,0 +1,211 @@
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  margin:0;
+  background:#2c2c2c;
+}
+
+/* CONTENEDOR */
+.wrapper{
+  width:1140px;
+  margin:18px auto;
+  display:flex;
+  background:#f4f4f4;
+  border-radius:14px;
+  overflow:hidden;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:210px;
+  background:#b7d80a;
+  padding:26px 22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.logo{
+  margin-bottom:20px;
+}
+
+.menu p{
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:14px;
+}
+
+.menu .active{
+  background:#fff;
+}
+
+.user{
+  text-align:center;
+  font-size:25px;
+}
+
+/* MAIN */
+.main{
+  flex:1;
+  padding:22px 26px;
+}
+
+/* TOP */
+.top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.logout{
+  background:#a6ce39;
+  border:none;
+  height:36px;
+  padding:0 16px;
+  border-radius:8px;
+}
+
+/* CONTENEDOR BLANCO */
+.card-container{
+  background:#fff;
+  padding:22px;
+  border-radius:14px;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header h3{
+  font-size:20px;
+}
+
+.header span{
+  font-size:12px;
+  color:#555;
+}
+
+.edit{
+  background:#a6ce39;
+  border:none;
+  height:36px;
+  padding:0 16px;
+  border-radius:8px;
+}
+
+/* PERFIL */
+.profile{
+  margin:20px 0;
+  background:#eef3c8;
+  border:1px solid #d7de9a;
+  padding:18px;
+  border-radius:10px;
+  display:flex;
+  gap:14px;
+}
+
+.avatar{
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  background:#c6ce88;
+}
+
+/* CARDS */
+.card{
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:18px;
+  margin-top:15px;
+}
+
+.card h4{
+  font-size:15px;
+}
+
+/* GRID */
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+/* INPUT */
+input, select{
+  width:100%;
+  height:34px;
+  border-radius:6px;
+  border:1px solid #aaa;
+  padding:6px 8px;
+  font-size:13px;
+}
+
+/* THEME */
+.theme{
+  margin-top:15px;
+}
+
+.theme button{
+  height:32px;
+  padding:0 12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.theme .active{
+  background:#b7d80a;
+}
+
+/* SEGURIDAD */
+.security-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.change-pass{
+  margin-top:10px;
+  background:#eef3c8;
+  border:1px solid #cfd79c;
+  padding:6px 10px;
+  border-radius:8px;
+}
+
+/* ELIMINAR */
+.delete-box{
+  border:1px solid red;
+  border-radius:10px;
+  padding:14px;
+}
+
+.delete{
+  background:red;
+  color:white;
+  border:none;
+  height:32px;
+  padding:0 14px;
+  border-radius:6px;
+}
+
+/* TOAST */
+#toast{
+  position:fixed;
+  top:20px;
+  right:20px;
+  padding:10px 18px;
+  color:white;
+  border-radius:8px;
+  display:none;
+}

@@ -1,17 +1,87 @@
-* {
-    border: solid 1px black;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
 }
 
-/* TABLA */
+.layout {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 200px;
+    background: #b7d400;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.logo img {
+    width: 100px;
+}
+
+.menu a {
+    display: block;
+    margin: 15px 0;
+    color: white;
+    text-decoration: none;
+}
+
+.perfil {
+    font-size: 30px;
+    text-align: center;
+}
+
+.contenido {
+    flex: 1;
+    padding: 30px;
+}
+
+/* HEADER */
+.header h2 {
+    margin: 0 0 20px;
+}
+
+.card {
+    background: #19c2c2;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+/* TÍTULO */
+.card h3 {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* INFO */
+.info {
+    background: #efe4a0;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.tabla-box {
+    background: #e5e5e5;
+    padding: 15px;
+    border-radius: 10px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
 }
 
 th {
     text-align: left;
     padding: 10px;
+    font-size: 14px;
 }
 
 td {
@@ -19,16 +89,17 @@ td {
 }
 
 input, select {
-    padding: 5px;
+    width: 100%;
+    padding: 6px;
+    border-radius: 6px;
     border: 1px solid #ccc;
-    border-radius: 5px;
 }
 
-/* BOTÓN AGREGAR */
 .agregar {
     margin-top: 10px;
     padding: 8px 12px;
-    border: none;
+    background: #fff;
+    border-radius: 6px;
     cursor: pointer;
 }
 
@@ -36,20 +107,33 @@ input, select {
 .total-box {
     background: #efe4a0;
     padding: 10px;
+    border-radius: 8px;
     margin-top: 15px;
-    border-radius: 6px;
     text-align: right;
-}
-
-/* BOTÓN ELIMINAR */
-.delete {
-    color: red;
-    cursor: pointer;
     font-weight: bold;
 }
 
-/* LOGO */
-
-.logo-container img {
-    max-width: 120px;
+/* ACCIONES */
+.acciones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
 }
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.prev {
+    background: #f5a623;
+    color: white;
+}
+
+.next {
+    background: #f5a623;
+    color: white;
+}
+

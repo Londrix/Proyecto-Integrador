@@ -1,69 +1,75 @@
-const tbody = document.getElementById("tbody");
+document.addEventListener("DOMContentLoaded", () => {
 
-function agregarFila(nombre="", cantidad="", precio="", unidad="kg") {
+    const tbody = document.getElementById("tbody");
+    const totalGeneralEl = document.getElementById("totalGeneral");
 
-    const row = document.createElement("tr");
+    window.agregarFila = function() {
+        crearFila();
+    };
 
-    row.innerHTML = `
-        <td><input value="${nombre}"></td>
+    function crearFila({ nombre = "", cantidad = "", precio = "", unidad = "kg" } = {}) {
 
-        <td>
-            <select>
-                <option>Materia prima</option>
-                <option>Insumo</option>
-            </select>
-        </td>
+        const row = document.createElement("tr");
 
-        <td><input type="number" value="${cantidad}" oninput="calcular(this)"></td>
+        row.innerHTML = `
+            <td><input class="nombre" value="${nombre}"></td>
 
-        <td>
-            <select>
-                <option ${unidad=="kg"?"selected":""}>kg</option>
-                <option ${unidad=="l"?"selected":""}>l</option>
-                <option ${unidad=="pz"?"selected":""}>pz</option>
-            </select>
-        </td>
+            <td>
+                <select>
+                    <option>Materia prima</option>
+                    <option>Insumo</option>
+                </select>
+            </td>
 
-        <td><input type="number" value="${precio}" oninput="calcular(this)"></td>
+            <td><input type="number" class="cantidad" value="${cantidad}"></td>
 
-        <td class="total">$0</td>
+            <td>
+                <select>
+                    <option value="kg">kg</option>
+                    <option value="l">l</option>
+                    <option value="pz">pz</option>
+                </select>
+            </td>
 
-        <td class="delete" onclick="eliminarFila(this)">🗑</td>
-    `;
+            <td><input type="number" class="precio" value="${precio}"></td>
 
-    tbody.appendChild(row);
-}
+            <td class="total">$0</td>
 
-function calcular(input) {
-    const row = input.parentElement.parentElement;
+            <td><span class="delete">🗑</span></td>
+        `;
 
-    const cantidad = row.children[2].children[0].value;
-    const precio = row.children[4].children[0].value;
+        row.querySelector(".cantidad").addEventListener("input", () => calcularFila(row));
+        row.querySelector(".precio").addEventListener("input", () => calcularFila(row));
 
-    const total = (cantidad * precio) || 0;
+        row.querySelector(".delete").addEventListener("click", () => {
+            row.remove();
+            calcularTotalGeneral();
+        });
 
-    row.querySelector(".total").innerText = "$" + total;
+        tbody.appendChild(row);
 
-    calcularTotalGeneral();
-}
+        calcularFila(row);
+    }
 
-function calcularTotalGeneral() {
-    let total = 0;
+    function calcularFila(row) {
+        const cantidad = parseFloat(row.querySelector(".cantidad").value) || 0;
+        const precio = parseFloat(row.querySelector(".precio").value) || 0;
 
-    document.querySelectorAll(".total").forEach(td => {
-        total += parseFloat(td.innerText.replace("$","")) || 0;
-    });
+        const total = cantidad * precio;
 
-    document.getElementById("totalGeneral").innerText = total;
-}
+        row.querySelector(".total").textContent = "$" + total;
 
-function eliminarFila(btn) {
-    btn.parentElement.remove();
-    calcularTotalGeneral();
-}
+        calcularTotalGeneral();
+    }
 
-/* FILAS INICIALES (como en tu imagen) */
-agregarFila("Harina", 10, 15, "kg");
-agregarFila("Azúcar", 5, 20, "kg");
-agregarFila("Leche", 2, 25, "l");
-agregarFila("", "", "", "pz");
+    function calcularTotalGeneral() {
+        let total = 0;
+
+        document.querySelectorAll(".total").forEach(el => {
+            total += parseFloat(el.textContent.replace("$", "")) || 0;
+        });
+
+        totalGeneralEl.textContent = total;
+    }
+
+});

@@ -25,11 +25,10 @@
         </div>
 
         <nav class="nav-container">
-            <a href="#">Inicio</a>
-            <a href="#">Contacto</a>
+            <a href="{{ asset('contacto') }}">Contacto</a>
         <div class="header-btn-container">
-            <a href="#" class="btn-primary">Iniciar Sesión</a>
-            <a href="#" class="btn-secondary">Registrarse</a>
+            <a href="{{ asset('login') }}" class="btn-primary">Iniciar Sesión</a>
+            <a href="{{ asset('registro') }}" class="btn-secondary">Registrarse</a>
         </div>
         </nav>
 
@@ -60,8 +59,8 @@
             </p>
 
             <div class="about-actions">
-                <a href="#" class="btn-primary">Iniciar Sesión</a>
-                <a href="#" class="btn-secondary">Registrarse</a>
+                <a href="{{ asset('login') }}" class="btn-primary">Iniciar Sesión</a>
+                <a href="{{ asset('registro') }}" class="btn-secondary">Registrarse</a>
             </div>
         </div>
     </section>
@@ -97,8 +96,8 @@
 
         <div class="footer-section">
             <h4>Azzienda</h4>
-            <p>Políticas y privacidad</p>
-            <p>Términos y condiciones</p>
+            <a href="{{ asset('terminos') }}">Términos y condiciones</a>
+            <a href="{{ asset('preguntas-frecuentes') }}">Preguntas frecuentes</a>
         </div>
 
         <div class="footer-section">

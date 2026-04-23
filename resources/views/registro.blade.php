@@ -22,93 +22,102 @@
 
   <div class="card">
 
-    <form id="formulario">
+    <form method="GET" action="{{ asset('login') }}">
+    @csrf
 
-      <div class="grid">
+    <div class="grid">
 
-        <!-- IZQUIERDA -->
+        <!-- NOMBRE -->
         <div class="field">
-          <label>Nombre(s)</label>
-          <div class="input-box">
-            <i class="fa fa-user"></i>
-            <input type="text" id="nombre">
-          </div>
+            <label>Nombre(s)</label>
+            <div class="input-box">
+                <i class="fa fa-user"></i>
+                <input type="text" name="nombre" required>
+            </div>
         </div>
 
+        <!-- APELLIDO PATERNO -->
         <div class="field">
-          <label>Correo Electrónico</label>
-          <div class="input-box">
-            <i class="fa fa-envelope"></i>
-            <input type="email" id="correo">
-          </div>
+            <label>Apellido Paterno</label>
+            <div class="input-box">
+                <i class="fa fa-user"></i>
+                <input type="text" name="apellido_paterno" required>
+            </div>
         </div>
 
+        <!-- APELLIDO MATERNO -->
         <div class="field">
-          <label>Apellido Paterno</label>
-          <div class="input-box">
-            <i class="fa fa-user"></i>
-            <input type="text" id="apP">
-          </div>
+            <label>Apellido Materno</label>
+            <div class="input-box">
+                <i class="fa fa-user"></i>
+                <input type="text" name="apellido_materno">
+            </div>
         </div>
 
+        <!-- CORREO -->
         <div class="field">
-          <label>Teléfono</label>
-          <div class="input-box">
-            <i class="fa fa-phone"></i>
-            <input type="text" id="telefono">
-          </div>
+            <label>Correo Electrónico</label>
+            <div class="input-box">
+                <i class="fa fa-envelope"></i>
+                <input type="email" name="email" required>
+            </div>
         </div>
 
+        <!-- TELÉFONO -->
         <div class="field">
-          <label>Apellido Materno</label>
-          <div class="input-box">
-            <i class="fa fa-user"></i>
-            <input type="text" id="apM">
-          </div>
+            <label>Teléfono</label>
+            <div class="input-box">
+                <i class="fa fa-phone"></i>
+                <input type="text" name="telefono">
+            </div>
         </div>
 
+        <!-- EDAD -->
         <div class="field">
-          <label>Contraseña</label>
-          <div class="input-box">
-            <i class="fa fa-lock"></i>
-            <input type="password" id="password">
-            <i class="fa fa-eye toggle" onclick="togglePass('password', this)"></i>
-          </div>
+            <label>Edad</label>
+            <div class="input-box">
+                <i class="fa fa-user"></i>
+                <input type="number" name="edad" min="1">
+            </div>
         </div>
 
+        <!-- PASSWORD -->
         <div class="field">
-          <label>Edad</label>
-          <div class="input-box">
-            <i class="fa fa-user"></i>
-            <input type="number" id="edad">
-          </div>
+            <label>Contraseña</label>
+            <div class="input-box">
+                <i class="fa fa-lock"></i>
+                <input type="password" name="password" id="password" required>
+                <i class="fa fa-eye toggle" onclick="togglePass('password', this)"></i>
+            </div>
         </div>
 
+        <!-- CONFIRM -->
         <div class="field">
-          <label>Confirmar Contraseña</label>
-          <div class="input-box">
-            <i class="fa fa-lock"></i>
-            <input type="password" id="confirm">
-            <i class="fa fa-eye toggle" onclick="togglePass('confirm', this)"></i>
-          </div>
+            <label>Confirmar Contraseña</label>
+            <div class="input-box">
+                <i class="fa fa-lock"></i>
+                <input type="password" name="password_confirmation" id="confirm" required>
+                <i class="fa fa-eye toggle" onclick="togglePass('confirm', this)"></i>
+            </div>
         </div>
 
-      </div>
+    </div>
 
-      <p class="note">* Campos obligatorios</p>
+    <p class="note">* Campos obligatorios</p>
 
-      <button type="submit" class="btn">Crear cuenta</button>
+    <button type="submit" class="btn">Crear cuenta</button>
 
-      <p class="terms">
-        Al registrarse, acepta los Términos y Condiciones
-      </p>
+    <p class="terms">
+        Al registrarte, aceptas los 
+        <a href="{{ asset('terminos') }}">Términos y Condiciones</a>
+    </p>
 
-      <p class="login">
+    <p class="login">
         ¿Ya tienes una cuenta? 
-        <span onclick="irLogin()">Inicia sesión</span>
-      </p>
+        <a href="{{ asset('login') }}">Inicia sesión</a>
+    </p>
 
-    </form>
+</form>
 
   </div>
 

@@ -20,6 +20,10 @@ Route::get('/dashboard', function(){
     return view('dashboard');
 });
 
+Route::post('/dashboard', function(){
+    return view('dashboard');
+});
+
 Route::get('/oferta', [OfertaController::class, 'create']);
 Route::post('/oferta', [OfertaController::class, 'store'])->name('oferta.store');
 

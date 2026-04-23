@@ -26,7 +26,7 @@
                 <h4>Ingresa tus datos para iniciar sesión</h4>
             </div>
 
-            <form method="POST" class="login-form" autocomplete="on">
+            <form method="GET" action="{{ asset('dashboard') }}" class="login-form" autocomplete="on">
                 <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
 
                 <label for="user">Usuario o correo electrónico</label>
@@ -52,11 +52,11 @@
                         style="display: none;">
                 </div>
 
-                <a href="forgot_password.php">¿Olvidaste tu contraseña?</a>
+                <a href="{{ asset('forgot-password') }}">¿Olvidaste tu contraseña?</a>
 
                 <p>
                     ¿No tienes cuenta?
-                    <a href="#">Crea una</a>
+                    <a href="{{ asset('registro') }}">Crea una</a>
                 </p>
 
                 <button type="submit">Iniciar sesión</button>

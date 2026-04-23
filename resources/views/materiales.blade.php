@@ -16,9 +16,9 @@
         </div>
 
         <ul class="menu">
-            <li onclick="window.location.href='{{ route('inicio') }}'">🏠 Inicio</li>
-            <li onclick="window.location.href='{{ route('empresas') }}'">🏢 Empresas</li>
-            <li onclick="window.location.href='{{ route('ajustes') }}'">⚙️ Ajustes</li>
+            <li href="#">🏠 Inicio</li>
+            <li href="#">🏢 Empresas</li>
+            <li href="#">⚙️ Ajustes</li>
         </ul>
 
         <div class="perfil"></div>
@@ -62,7 +62,7 @@
                 </div>
 
                 <div class="acciones">
-                    <button class="btn prev" onclick="window.location.href='{{ route('inicio') }}'">◀ Anterior</button>
+                    <button class="btn prev" onclick="window.location.href='#">◀ Anterior</button>
                     <button class="btn next">Siguiente ▶</button>
                 </div>
 

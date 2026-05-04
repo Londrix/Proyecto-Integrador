@@ -112,7 +112,7 @@
 
 <!-- BOTÓN FINAL -->
 <div class="finalizar">
-    <button class="btn-final">Finalizar y ver resumen</button>
+    <a href="{{ asset('resumen') }}" class="btn">Finalizar y ver resumen</a>
 </div>
 
     </main>

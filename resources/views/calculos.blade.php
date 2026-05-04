@@ -17,8 +17,8 @@
         </div>
 
         <nav class="menu">
-            <a href="#">Inicio</a>
-            <a href="#">Empresas</a>
+            <a href="{{ asset('dashboard') }}">Inicio</a>
+            <a href="{{ asset('empresas') }}">Empresas</a>
         </nav>
 
         <div class="user"></div>
@@ -41,7 +41,7 @@
                 <div class="card">
                     <div class="card-header">Datos del producto</div>
 
-                    <form method="POST" action="#">
+                    <form method="GET" action="#">
                         @csrf
 
                         <div class="form-row">
@@ -60,7 +60,9 @@
                         </div>
 
                         <div class="btn-box">
-                            <button type="submit">Finalizar y ver resumen</button>
+                            <a href="{{ asset('resumen') }}" class="btn">Finalizar y ver resumen</a>
+                            </a>
+                            
                         </div>
                     </form>
                 </div>

@@ -1,135 +1,232 @@
-/* RESET */
-body {
+@font-face {
+  font-family: 'Inria Sans';
+  src: url('fonts/Inria_Sans/InriaSans-Regular.ttf') format('truetype'),
+       url('fonts/Inria_Sans/InriaSans-Bold.ttf') format('truetype');
+}
+
+/* ===== RESET ===== */
+* {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f2f2;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inria Sans', sans-serif;
 }
 
-/* LAYOUT */
-.layout {
-    display: flex;
-}
-
-/* SIDEBAR */
-.sidebar {
-    width: 200px;
-    height: 100vh;
-    background: #b7d400;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 20px 10px;
-    border-radius: 0 20px 20px 0;
-}
-
-.logo img {
-    width: 100px;
-}
-
-.menu a {
-    display: block;
-    color: white;
-    text-decoration: none;
-    margin: 20px 0;
-    font-size: 16px;
-}
-
-.menu i {
-    margin-right: 10px;
-}
-
-.perfil {
-    text-align: center;
-    font-size: 24px;
-    color: white;
-}
-
-/* CONTENIDO */
-.contenido {
-    flex: 1;
-    padding: 30px;
-}
-
-/* CARD PRINCIPAL */
-.card {
-    background: #18c2c2;
-    border-radius: 25px;
-    padding: 25px;
-}
-
-/* HEADER */
-.top {
+/* ===== TOPBAR ===== */
+.topbar {
+    height: 70px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #fff;
-    padding: 15px 20px;
-    border-radius: 15px;
-    margin-bottom: 20px;
-}
-
-.top h2 {
-    margin: 0;
-}
-
-.top p {
-    margin: 5px 0 0;
-    font-size: 14px;
-}
-
-/* BOTÓN */
-.btn-crear {
-    background: #f4a300;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.btn-crear i {
-    margin-right: 5px;
-}
-
-/* TITULO */
-.titulo {
-    background: #e6e6e6;
-    display: inline-block;
-    padding: 8px 15px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
-
-/* EMPRESAS */
-.empresas {
-    display: flex;
-    gap: 30px;
-}
-
-/* CARD EMPRESA */
-.empresa {
-    background: #8ed9d4;
     padding: 20px;
-    border-radius: 15px;
-    text-align: center;
+    background: #ffffff;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-container img {
+    max-width: 85px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* ===== LAYOUT ===== */
+.layout {
+    display: flex;
+    height: calc(100vh - 70px);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
     width: 180px;
-    transition: transform 0.2s;
+    background: #b9d902;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    border-radius: 4% 8% 10% 10% / 0% 4% 0% 0%;
 }
 
-.empresa:hover {
-    transform: scale(1.05);
+.menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 50px;
 }
 
-.empresa img {
-    width: 100px;
+.menu li {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu li:hover {
+    background-color: #ffffff;
+    color: #000;
+}
+
+.sidebar .menu i {
+    font-size: 22px;
+}
+
+.sidebar-user {
+    margin-top: auto;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.sidebar-user i {
+    font-size: 50px;
+}
+
+/* ===== CONTENIDO ===== */
+.content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #00dee9;
+    margin: 0 15px;
+    border-radius: 2% 2% 10% 10% / 4% 4% 0% 0%;
+}
+
+/* ===== WELCOME CARD ===== */
+.welcome-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome-text h2 {
+    font-size: 22px;
+}
+
+.welcome-text p {
+    font-size: 14px;
+    color: #656565;
+    margin-top: 5px;
+}
+
+.btn-create {
+    background: #ffae00;
+    border: none;
+    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-create:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: #c8ea00;
+    transition: 0.3s ease;
+}
+
+/* ===== TITULO SECCIÓN ===== */
+.card-title {
+    padding: 12px;
+    font-weight: bold;
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+/* ===== GRID EMPRESAS ===== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* ===== CARDS ===== */
+.company-card {
+    background: #d5f7ff;
+    border-radius: 12px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.company-card:hover {
+    transform: scale(1.03);
+}
+
+.company-img {
+    width: 70px;
+    height: 70px;
+    background: #ffffff;
+    border-radius: 10px;
     margin-bottom: 10px;
 }
 
-.empresa span {
-    display: block;
-    background: #eee;
-    padding: 8px;
-    border-radius: 10px;
+.company-name {
+    background: #ffffff;
+    padding: 6px 12px;
+    border-radius: 8px;
     font-weight: bold;
+}
+
+/* ===== BOTÓN GENERAL ===== */
+.btn {
+    padding: 10px 15px;
+    width: 150px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: absolute;
+        top: 70px;
+        width: 100%;
+        transform: translateY(-120%);
+        transition: 0.3s;
+        border-radius: 0;
+    }
+
+    .sidebar.active {
+        transform: translateY(0);
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
 }

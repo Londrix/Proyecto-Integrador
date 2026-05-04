@@ -35,7 +35,7 @@
     <!-- TOP -->
     <div class="top">
       <h2>Azzenda</h2>
-      <button class="logout">Cerrar sesión</button>
+      <a href="{{ asset('/') }}" class="logout">Cerrar sesión</a>
     </div>
 
     <div class="card-container">

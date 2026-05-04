@@ -64,7 +64,7 @@
 
                 <div class="acciones">
                     <a href="{{ asset('materiales') }}" class="btn">⬅ Anterior</a>
-                    <a href="{{ asset('calculoProducto') }}" class="btn">Siguiente ➡</a>
+                    <a href="{{ asset('calculos') }}" class="btn">Siguiente ➡</a>
                 </div>
 
             </div>

@@ -1,65 +1,33 @@
 <?php
 
 namespace App\Http\Controllers;
-use app\Models\RecursosClave;
-use Illuminate\Http\Request;
 
+use Illuminate\Http\Request;
 
 class FinanzasController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return view('recursos');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-    }
+        // validación básica
+        $request->validate([
+            'monto' => 'required|numeric|min:0',
+            'flujo' => 'required|numeric|min:0',
+            'fijos' => 'required|numeric|min:0',
+            'variables' => 'required|numeric|min:0',
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+        session([
+            'monto' => $request->monto,
+            'flujo' => $request->flujo,
+            'fijos' => $request->fijos,
+            'variables' => $request->variables,
+        ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('resumen');
     }
 }

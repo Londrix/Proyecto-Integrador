@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Registro - Azzenda</title>
+<title>Registro</title>
 <link rel="stylesheet" href="{{ asset('css/registro.css') }}">
 <script src="{{ asset('js/registro.js') }}"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -15,42 +15,24 @@
 <div class="container">
 
   <div class="header">
-    <h2>Azzenda</h2>
+    <h2>Azzienda</h2>
   </div>
 
   <div class="top-btn">Regístrate</div>
 
   <div class="card">
 
-    <form method="GET" action="{{ asset('login') }}">
+    <form method="POST" action="{{ route('validar-registro') }}">
     @csrf
 
     <div class="grid">
 
         <!-- NOMBRE -->
         <div class="field">
-            <label>Nombre(s)</label>
+            <label>Nombre</label>
             <div class="input-box">
                 <i class="fa fa-user"></i>
-                <input type="text" name="nombre" required>
-            </div>
-        </div>
-
-        <!-- APELLIDO PATERNO -->
-        <div class="field">
-            <label>Apellido Paterno</label>
-            <div class="input-box">
-                <i class="fa fa-user"></i>
-                <input type="text" name="apellido_paterno" required>
-            </div>
-        </div>
-
-        <!-- APELLIDO MATERNO -->
-        <div class="field">
-            <label>Apellido Materno</label>
-            <div class="input-box">
-                <i class="fa fa-user"></i>
-                <input type="text" name="apellido_materno">
+                <input type="text" name="name" required>
             </div>
         </div>
 
@@ -59,25 +41,7 @@
             <label>Correo Electrónico</label>
             <div class="input-box">
                 <i class="fa fa-envelope"></i>
-                <input type="email" name="email" required>
-            </div>
-        </div>
-
-        <!-- TELÉFONO -->
-        <div class="field">
-            <label>Teléfono</label>
-            <div class="input-box">
-                <i class="fa fa-phone"></i>
-                <input type="text" name="telefono">
-            </div>
-        </div>
-
-        <!-- EDAD -->
-        <div class="field">
-            <label>Edad</label>
-            <div class="input-box">
-                <i class="fa fa-user"></i>
-                <input type="number" name="edad" min="1">
+                <input type="email" name="email"  autocomplete="disable" required>
             </div>
         </div>
 

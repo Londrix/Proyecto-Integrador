@@ -2,27 +2,20 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OfertaController;
+use App\Http\Controllers\LoginController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+Route::view('/login', "login")->name('login');
+Route::view('/registro', "registro")->name('registro');
+Route::view('/dashboard', 'dashboard')->middleware('auth')->name('dashboard');
 
-Route::get('/registro', function(){
-    return view('registro');
-});
+Route::post('/validar-registro', [LoginController::class, 'register'])->name('validar-registro');
+Route::post('/iniciar-sesion', [LoginController::class, 'login'])->name('iniciar-sesion');
+Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
-Route::get('/login', function(){
-    return view('login');
-});
-
-Route::get('/dashboard', function(){
-    return view('dashboard');
-});
-
-Route::post('/dashboard', function(){
-    return view('dashboard');
-});
 
 Route::get('/oferta', [OfertaController::class, 'create']);
 Route::post('/oferta', [OfertaController::class, 'store'])->name('oferta.store');

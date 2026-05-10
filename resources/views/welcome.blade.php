@@ -59,8 +59,8 @@
             </p>
 
             <div class="about-actions">
-                <a href="{{ asset('login') }}" class="btn-primary">Iniciar Sesión</a>
-                <a href="{{ asset('registro') }}" class="btn-secondary">Registrarse</a>
+                <a href="{{ route('login') }}" class="btn-primary">Iniciar Sesión</a>
+                <a href="{{ route('registro') }}" class="btn-secondary">Registrarse</a>
             </div>
         </div>
     </section>

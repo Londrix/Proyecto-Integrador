@@ -26,11 +26,12 @@
                 <h4>Ingresa tus datos para iniciar sesión</h4>
             </div>
 
-            <form method="GET" action="{{ asset('dashboard') }}" class="login-form" autocomplete="on">
-                <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
+            <form method="POST" action="{{ route('iniciar-sesion') }}" class="login-form" autocomplete="on">
+                @csrf
+             
 
-                <label for="user">Usuario o correo electrónico</label>
-                <input type="text" id="user" name="user" autocomplete="username" required>
+                <label for="email">Correo electrónico</label>
+                <input type="text" id="email" name="email" required>
 
                 <label>Contraseña</label>
                 <div class="password-wrapper">
@@ -56,7 +57,7 @@
 
                 <p>
                     ¿No tienes cuenta?
-                    <a href="{{ asset('registro') }}">Crea una</a>
+                    <a href="{{ route('registro') }}">Crea una</a>
                 </p>
 
                 <button type="submit">Iniciar sesión</button>

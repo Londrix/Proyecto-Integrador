@@ -16,7 +16,7 @@
 
 <header class="topbar">
     <div class="logo-container">
-        <img src="img/logo.png">
+        <img src="images/logo_azzienda.png">+
         <h2>Azzienda</h2>
     </div>
 
@@ -30,13 +30,13 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
         <ul class="menu">
-            <li onclick="irDashboard()"><i class="fa-solid fa-house"></i> Inicio</li>
-            <li onclick="irEmpresas()"><i class="fa-solid fa-building"></i> Empresas</li>
+            <a href="{{ route('dashboard')}}"><i class="fa-solid fa-house"></i> 🏠 Inicio</a>
+         
         </ul>
 
         <div class="sidebar-user">
-            <a href="{{ asset('Perfil') }}">
-                <i class="fa-solid fa-circle-user"></i>
+            <a href="{{ route('perfil.show') }}">
+                <i class="fa-solid fa-circle-user">👤</i>
             </a>
         </div>
     </aside>
@@ -51,7 +51,7 @@
 
         <div class="welcome-text">
 
-            <h2><strong>Bienvenido</strong> a Azzienda</h2>
+            <h2><strong>Bienvenido</strong> {{ auth()->user()->name }}</h2>
 
             <p>Administra y organiza tus negocios virtuales</p>
 

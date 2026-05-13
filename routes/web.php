@@ -3,13 +3,14 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OfertaController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PerfilController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::view('/login', "login")->name('login');
-Route::view('/registro', "registro")->name('registro');
+Route::view('/login', "auth.login")->name('login');
+Route::view('/registro', "auth.registro")->name('registro');
 Route::view('/dashboard', 'dashboard')->middleware('auth')->name('dashboard');
 
 Route::post('/validar-registro', [LoginController::class, 'register'])->name('validar-registro');
@@ -19,6 +20,14 @@ Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/oferta', [OfertaController::class, 'create']);
 Route::post('/oferta', [OfertaController::class, 'store'])->name('oferta.store');
+
+
+Route::middleware(['auth'])->group(function () {
+    // Rutas del perfil de usuario
+    Route::get('/Perfil', [PerfilController::class, 'show'])->name('perfil.show');
+    Route::get('/perfil/editar', [PerfilController::class, 'edit'])->name('perfil.edit');
+    Route::put('/Perfil', [PerfilController::class, 'update'])->name('perfil.update');
+});
 
 Route::get('/nombre', function(){
     return view('nombre');
@@ -40,17 +49,11 @@ Route::get('/terminos', function(){
     return view('terminos');
 });
 
-Route::get('/editarPerfil', function(){
-    return view('editarPerfil');
-});
 
 Route::get('/empresas', function(){
     return view('empresas');
 });
 
-Route::get('/Perfil', function(){
-    return view('Perfil');
-});
 
 Route::get('/calculos', function(){
     return view('calculos');

@@ -75,24 +75,9 @@
                     Nos reservamos el derecho de modificar estos términos en cualquier momento...
                 </div>
             </div>
-
         </div>
-
-
-        <!-- CHECK -->
-        <div class="check-box">
-            <input type="checkbox" id="accept">
-            <label for="accept">He leído y acepto los términos y condiciones</label>
-        </div>
-
-
-        <!-- BOTON -->
-        <button id="btnAceptar" disabled>Aceptar</button>
-
     </div>
-
 </div>
-
 
 <script>
     // acordeón

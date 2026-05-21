@@ -29,9 +29,7 @@
   <!-- MAIN -->
   <main class="main">
 
-    <button class="btn-save" onclick="guardarEmpresa()">
-      Guardar progreso
-    </button>
+   
 
     <!-- CARD CENTRADA -->
     <div class="card">

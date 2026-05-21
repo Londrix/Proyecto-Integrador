@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OfertaController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\EmpresaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,9 +18,11 @@ Route::post('/validar-registro', [LoginController::class, 'register'])->name('va
 Route::post('/iniciar-sesion', [LoginController::class, 'login'])->name('iniciar-sesion');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
-
-Route::get('/oferta', [OfertaController::class, 'create']);
-Route::post('/oferta', [OfertaController::class, 'store'])->name('oferta.store');
+Route::get('/oferta', [OfertaController::class, 'index'])->name('oferta.index');
+Route::post('/oferta', [OfertaController::class, 'guardar'])->name('oferta.guardar');   
+Route::get('/oferta/{id}', [OfertaController::class, 'show'])->name('oferta.show');
+Route::put('/oferta/{id}', [OfertaController::class, 'update'])->name('oferta.update');
+Route::delete('/oferta/{id}', [OfertaController::class, 'destroy'])->name('oferta.destroy');
 
 
 Route::middleware(['auth'])->group(function () {
@@ -29,9 +32,8 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/Perfil', [PerfilController::class, 'update'])->name('perfil.update');
 });
 
-Route::get('/nombre', function(){
-    return view('nombre');
-});
+Route::get('/nombre' ,[EmpresaController::class, 'index'])->name('empresa.index');
+Route::post('/nombre', [EmpresaController::class, 'guardar'])->name('empresa.guardar');
 
 Route::get('/materiales', function(){
     return view('materiales');
@@ -47,11 +49,6 @@ Route::get('/preguntas-frecuentes', function(){
 
 Route::get('/terminos', function(){
     return view('terminos');
-});
-
-
-Route::get('/empresas', function(){
-    return view('empresas');
 });
 
 

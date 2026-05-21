@@ -3,27 +3,34 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Empresa;
 
 class EmpresaController extends Controller
 {
     public function index()
     {
-        return view('empresa');
+        return view('nombre');
     }
 
     public function guardar(Request $request)
-    {
-        // (opcional) validación básica
-        $request->validate([
-            'empresa' => 'required|string|max:100',
-            'giro' => 'required|string|max:100',
-        ]);
+{
+    $request->validate([
+        'empresa' => 'required|string|max:100',
+        'giro' => 'required|string|max:100',
+    ]);
 
-        session([
-            'empresa' => $request->empresa,
-            'giro' => $request->giro,
-        ]);
+    // Guardamos incluyendo el id_usuario que pide la BD
+    Empresa::create([
+        'nombre'     => $request->empresa,
+        'giro'       => $request->giro,
+        'id_user' => auth()->id(), // <--- Esto recupera el ID del usuario logueado
+    ]);
 
-        return redirect()->route('recursos');
-    }
+    session([
+        'empresa' => $request->empresa,
+        'giro' => $request->giro,
+    ]);
+
+    return redirect()->route('oferta.index');
+}
 }

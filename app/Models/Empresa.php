@@ -20,7 +20,7 @@ class Empresa extends Model
     protected $fillable = [
         'nombre',
         'giro',
-        'id_usuario'
+        'id_user', 
     ];
 
     /**

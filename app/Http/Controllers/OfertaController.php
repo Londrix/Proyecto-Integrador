@@ -2,78 +2,50 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Oferta;
-use App\Models\Empresa;
 use Illuminate\Http\Request;
+use App\Models\Oferta;
 
 class OfertaController extends Controller
 {
-    /**
-     * Muestra todas las ofertas de una empresa específica.
-     */
-    public function index($id_empresa)
+    public function index()
     {
-        $empresa = Empresa::findOrFail($id_empresa);
-        $ofertas = Oferta::where('empresa_id', $id_empresa)->get();
-
-        return view('ofertas.index', compact('empresa', 'ofertas'));
+        return view('oferta');
     }
-
-    /**
-     * Almacena una nueva oferta.
-     */
-    public function store(Request $request)
+    public function guardar(Request $request)
     {
+        // 1. Validamos los datos que vienen del formulario
         $request->validate([
-            'tipo_oferta'     => 'required|string',
-            'nombre'          => 'required|string|max:255',
-            'descripcion'     => 'nullable|string',
-            'margen_ganancia' => 'required|numeric',
-            'costo_total'     => 'required|numeric',
-            'precio_venta'    => 'required|numeric',
-            'empresa_id'      => 'required|exists:empresa,id_empresa',
+            'tipo_oferta' => 'required|in:producto,servicio',
+            'nombre'      => 'required|string|max:255',
+            'descripcion' => 'nullable|string',
         ]);
 
-        Oferta::create($request->all());
+        // 2. Recuperamos el ID de la empresa (se asume que se guardó en sesión previamente)
+        // Si usas autenticación directa también podría ser: auth()->user()->empresa->id_empresa
+        $idEmpresa = session('id_empresa'); 
 
-        return redirect()->back()->with('success', 'Oferta creada exitosamente.');
-    }
+        if (!$idEmpresa) {
+            return redirect()->back()->withErrors(['error' => 'No se encontró una empresa activa en la simulación.']);
+        }
 
-    /**
-     * Muestra una oferta específica.
-     */
-    public function show($id)
-    {
-        // Usamos la primaryKey id_oferta que definiste en tu modelo
-        $oferta = Oferta::where('id_oferta', $id)->firstOrFail();
-        return view('ofertas.show', compact('oferta'));
-    }
-
-    /**
-     * Actualiza una oferta existente.
-     */
-    public function update(Request $request, $id)
-    {
-        $oferta = Oferta::where('id_oferta', $id)->firstOrFail();
-        
-        $request->validate([
-            'nombre'       => 'required|string|max:255',
-            'precio_venta' => 'required|numeric',
+        // 3. Creamos el registro en la base de datos
+        // Nota: Los campos 'costo_total', 'precio_venta' y 'margen_ganancia' se quedan vacíos o en 0
+        // ya que los calcularás en las siguientes vistas del simulador.
+        $oferta = Oferta::create([
+            'tipo_oferta' => $request->tipo_oferta,
+            'nombre'      => $request->nombre,
+            'descripcion' => $request->descripcion,
+            'id_empresa'  => $idEmpresa,
+            'margen_ganancia' => 0,
+            'costo_total'     => 0,
+            'precio_venta'    => 0,
         ]);
 
-        $oferta->update($request->all());
+        // 4. Guardamos el ID de la oferta en la sesión para usarlo en los siguientes pasos (materiales/costos)
+        session(['id_oferta' => $oferta->id_oferta]);
 
-        return redirect()->back()->with('success', 'Oferta actualizada.');
-    }
-
-    /**
-     * Elimina una oferta.
-     */
-    public function destroy($id)
-    {
-        $oferta = Oferta::where('id_oferta', $id)->firstOrFail();
-        $oferta->delete();
-
-        return redirect()->back()->with('success', 'Oferta eliminada.');
+        // 5. Redirigimos a la siguiente fase del simulador
+        // Puedes cambiar 'oferta.index' por la ruta de tu siguiente vista
+        return redirect()->route('recursos')->with('success', '¡Idea de negocio registrada con éxito!');
     }
 }

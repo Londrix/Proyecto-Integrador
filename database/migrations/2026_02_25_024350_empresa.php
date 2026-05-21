@@ -22,8 +22,8 @@ return new class extends Migration
             $table->enum('giro',['industrial', 'comercial', 'servicios']);
 
             //llave foranea a la tabla usuario
-            $table->unsignedBigInteger("id_usuario");
-            $table->foreign("id_usuario")->references("id_usuario")->on("usuario");
+            $table->unsignedBigInteger("id_user");
+            $table->foreign("id_user")->references("id")->on("users")->onDelete("cascade");
             
 
             $table->timestamps(); 

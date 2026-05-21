@@ -13,7 +13,7 @@
 
   <aside class="sidebar">
     <div>
-      <h2>Azzenda</h2>
+      <h2>Azzienda</h2>
       <a href="{{ asset('dashboard') }}"><p>🏠 Inicio</p></a>
       <a href="{{ asset('empresas') }}"><p>🏢 Empresas</p></a>
     </div>
@@ -36,14 +36,14 @@
         </p>
       </div>
 
-      <form action="{{ route('oferta.store') }}" method="POST">
+      <form action="{{ route('oferta.guardar') }}" method="POST">
         @csrf
 
         <div class="grid">
 
           <div>
             <label>Tipo de oferta</label>
-            <select name="tipo">
+            <select name="tipo_oferta">
               <option value="">Selecciona...</option>
               <option value="producto">Producto</option>
               <option value="servicio">Servicio</option>
@@ -63,9 +63,10 @@
         </div>
 
         <div class="actions">
-          <a href="{{ asset('nombre') }}" class="btn">⬅ Anterior</a>
-          <a href="{{ asset('materiales') }}" class="btn">Siguiente ➡</a>
-        </div>
+    <a href="{{ asset('dashboard') }}" class="btn">⬅ Anterior</a>
+    
+    <button type="submit" class="btn">Siguiente ➡</button>
+  </div>
 
       </form>
 

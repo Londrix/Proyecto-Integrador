@@ -42,25 +42,27 @@
       </div>
 
       <!-- FORM -->
-      <div class="form">
+      <form class="form" action="{{ route('empresa.guardar') }}" method="POST">
+  @csrf 
 
-        <div class="field">
-          <label>Escribe aquí el nombre de la empresa</label>
-          <input type="text" id="empresa">
-        </div>
+  <div class="field">
+    <label>Escribe aquí el nombre de la empresa</label>
+    <input type="text" id="empresa" name="empresa" value="{{ old('empresa', session('empresa')) }}">
+  </div>
 
-        <div class="field">
-          <label>¿Que Giro tendrá tu empresa?</label>
-          <input type="text" id="giro">
-        </div>
+  <div class="field">
+    <label>¿Que Giro tendrá tu empresa?</label>
+    <input type="text" id="giro" name="giro" value="{{ old('giro', session('giro')) }}">
+  </div>
 
-      </div>
+  <div class="actions">
+    <a href="{{ asset('dashboard') }}" class="btn">⬅ Anterior</a>
+    
+    <button type="submit" class="btn">Siguiente ➡</button>
+  </div>
+</form>
 
-      <!-- BOTONES -->
-      <div class="actions">
-        <a href="{{ asset('dashboard') }}" class="btn">⬅ Anterior</a>
-        <a href="{{ asset('oferta') }}" class="btn">Siguiente ➡</a>
-      </div>
+      
 
     </div>
 

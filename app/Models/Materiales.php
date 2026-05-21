@@ -36,6 +36,6 @@ class Material extends Model
     
     public function recursoClave()
     {
-        return $this->belongsTo(RecursoClave::class, 'id_recursos_clave', 'id_recursos_clave');
+        return $this->belongsTo(RecursosClave::class, 'id_recursos_clave', 'id_recursos_clave');
     }
 }

@@ -23,7 +23,7 @@ class Oferta extends Model
         'margen_ganancia',
         'costo_total',
         'precio_venta',
-        'empresa_id'
+        'id_empresa'
     ];
 
    

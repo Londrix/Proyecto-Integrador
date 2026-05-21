@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  
 <div class="app">
 
   <aside class="sidebar">
@@ -17,6 +16,7 @@
       <a href="{{ asset('dashboard') }}"><p>🏠 Inicio</p></a>
       <a href="{{ asset('empresas') }}"><p>🏢 Empresas</p></a>
     </div>
+
     <div>
       <a href="{{ asset('Perfil') }}">👤</a>
     </div>
@@ -24,14 +24,14 @@
 
   <main class="main">
 
-    <button class="btn-save">Guardar progreso</button>
-
     <div class="card">
 
       <div class="header">
         <h3>¿Qué has decidido?</h3>
+
         <p>
-          Ahora que ya exploraste nuestras sugerencias (o tal vez ya tenías algo en mente)...
+          Ahora que ya exploraste nuestras sugerencias
+          (o tal vez ya tenías algo en mente)...
           ¡Cuéntanos! ¿Qué idea tienes?
         </p>
       </div>
@@ -42,31 +42,46 @@
         <div class="grid">
 
           <div>
+
             <label>Tipo de oferta</label>
+
             <select name="tipo_oferta">
               <option value="">Selecciona...</option>
-              <option value="producto">Producto</option>
-              <option value="servicio">Servicio</option>
+              <option value="Producto">Producto</option>
+              <option value="Servicio">Servicio</option>
             </select>
 
-            <p class="help">(Menú desplegable para elegir producto o servicio)</p>
+            <p class="help">
+              (Menú desplegable para elegir producto o servicio)
+            </p>
 
             <label>Nombre</label>
+
             <input type="text" name="nombre">
+
           </div>
 
           <div>
-            <label>Descripción (Opcional)</label>
+
+            <label>Descripción</label>
+
             <textarea name="descripcion"></textarea>
+
           </div>
 
         </div>
 
         <div class="actions">
-    <a href="{{ asset('dashboard') }}" class="btn">⬅ Anterior</a>
-    
-    <button type="submit" class="btn">Siguiente ➡</button>
-  </div>
+
+          <a href="{{ asset('dashboard') }}" class="btn">
+            ⬅ Anterior
+          </a>
+
+          <button type="submit" class="btn">
+            Siguiente ➡
+          </button>
+
+        </div>
 
       </form>
 
@@ -82,6 +97,5 @@
 
 </div>
 
-  
 </body>
 </html>

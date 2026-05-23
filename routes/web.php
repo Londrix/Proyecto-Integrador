@@ -5,6 +5,9 @@ use App\Http\Controllers\OfertaController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\EmpresaController;
+use App\Http\Controllers\TerminosController;
+
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -63,3 +66,10 @@ Route::get('/resumen', function(){
 Route::get('/calculoServicio', function(){
     return view('calculoServicio');
 });
+
+
+Route::get('/terminos', [TerminosController::class, 'index'])
+    ->name('terminos');
+
+Route::post('/terminos/aceptar', [TerminosController::class, 'aceptar'])
+    ->name('terminos.aceptar');

@@ -29,7 +29,7 @@ class Empresa extends Model
      */
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_usuario', 'id');
+        return $this->belongsTo(User::class, 'id_user');
     }
 
     // Indicar si el modelo usa timestamps (created_at, updated_at)

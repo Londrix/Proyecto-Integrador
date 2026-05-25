@@ -26,6 +26,7 @@ class EmpresaController extends Controller
         'id_user' => auth()->id(), // <--- Esto recupera el ID del usuario logueado
     ]);
 
+    
     session([
         'empresa' => $request->empresa,
         'giro' => $request->giro,

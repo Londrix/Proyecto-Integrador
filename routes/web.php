@@ -6,6 +6,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\TerminosController;
+use App\Http\Controllers\FinanzasController;
 
 
 
@@ -42,9 +43,7 @@ Route::get('/materiales', function(){
     return view('materiales');
 });
 
-Route::get('/recursos', function(){
-    return view('recursos');
-});
+Route::get('/recursos', [FinanzasController::class, 'index'])->name('recursos');
 
 Route::get('/preguntas-frecuentes', function(){
     return view('preguntasRespuestas');

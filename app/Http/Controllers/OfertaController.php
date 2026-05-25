@@ -3,12 +3,23 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Empresa;
 use App\Models\Oferta;
+use Illuminate\Support\Facades\Auth;
 
 class OfertaController extends Controller
 {
     public function index()
     {
+        // Verificar que el usuario tenga empresa antes de mostrar el formulario
+        $usuario = Auth::user();
+        $empresa = Empresa::where('id_user', $usuario->id)->first();
+        
+        if (!$empresa) {
+            return redirect()->route('empresa.index')
+                ->with('error', 'Primero debes registrar tu empresa.');
+        }
+        
         return view('oferta');
     }
 
@@ -21,26 +32,33 @@ class OfertaController extends Controller
             'descripcion' => 'nullable|string',
         ]);
 
-        // Empresa temporal para pruebas
-        $idEmpresa = 1;
+        // Obtener la empresa del usuario autenticado
+        $usuario = Auth::user();
+        $empresa = Empresa::where('id_user', $usuario->id)->first();
+        
+        if (!$empresa) {
+            return redirect()->route('empresa.index')
+                ->with('error', 'Primero debes crear una empresa.');
+        }
 
         // Guardar en la base de datos
         $oferta = Oferta::create([
             'tipo_oferta'     => $request->tipo_oferta,
             'nombre'          => $request->nombre,
             'descripcion'     => $request->descripcion,
-            'id_empresa'      => $idEmpresa,
             'margen_ganancia' => 0,
             'costo_total'     => 0,
             'precio_venta'    => 0,
+            'id_empresa'      => $empresa->id_empresa
         ]);
 
         // Guardar ID en sesión
         session(['id_oferta' => $oferta->id_oferta]);
+        session(['id_empresa' => $empresa->id_empresa]);
 
-        // Redirigir a la misma página
-        return redirect()->back()
-            ->with('success', '¡Idea de negocio registrada con éxito!');
+        // Redirigir a la siguiente vista
+        return redirect()->route('recursos')
+            ->with('success', 'Oferta creada correctamente. Ahora puedes agregar detalles.');
     }
 
     public function show($id)

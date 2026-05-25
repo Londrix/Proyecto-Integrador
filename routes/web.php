@@ -8,61 +8,98 @@ use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\TerminosController;
 use App\Http\Controllers\FinanzasController;
 
-
-
 Route::get('/', function () {
     return view('welcome');
 });
 
+
+
 Route::view('/login', "auth.login")->name('login');
 Route::view('/registro', "auth.registro")->name('registro');
-Route::view('/dashboard', 'dashboard')->middleware('auth')->name('dashboard');
 
-Route::post('/validar-registro', [LoginController::class, 'register'])->name('validar-registro');
-Route::post('/iniciar-sesion', [LoginController::class, 'login'])->name('iniciar-sesion');
-Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::view('/dashboard', 'dashboard')
+    ->middleware('auth')
+    ->name('dashboard');
 
-Route::get('/oferta', [OfertaController::class, 'index'])->name('oferta.index');
-Route::post('/oferta', [OfertaController::class, 'guardar'])->name('oferta.guardar');   
-Route::get('/oferta/{id}', [OfertaController::class, 'show'])->name('oferta.show');
-Route::put('/oferta/{id}', [OfertaController::class, 'update'])->name('oferta.update');
-Route::delete('/oferta/{id}', [OfertaController::class, 'destroy'])->name('oferta.destroy');
+Route::post('/validar-registro', [LoginController::class, 'register'])
+    ->name('validar-registro');
+
+Route::post('/iniciar-sesion', [LoginController::class, 'login'])
+    ->name('iniciar-sesion');
+
+Route::get('/logout', [LoginController::class, 'logout'])
+    ->name('logout');
+
+
+
+Route::get('/oferta', [OfertaController::class, 'index'])
+    ->name('oferta.index');
+
+Route::post('/oferta', [OfertaController::class, 'guardar'])
+    ->name('oferta.guardar');
+
+Route::get('/oferta/{id}', [OfertaController::class, 'show'])
+    ->name('oferta.show');
+
+Route::put('/oferta/{id}', [OfertaController::class, 'update'])
+    ->name('oferta.update');
+
+Route::delete('/oferta/{id}', [OfertaController::class, 'destroy'])
+    ->name('oferta.destroy');
+
 
 
 Route::middleware(['auth'])->group(function () {
-    // Rutas del perfil de usuario
-    Route::get('/Perfil', [PerfilController::class, 'show'])->name('perfil.show');
-    Route::get('/perfil/editar', [PerfilController::class, 'edit'])->name('perfil.edit');
-    Route::put('/Perfil', [PerfilController::class, 'update'])->name('perfil.update');
+
+    Route::get('/Perfil', [PerfilController::class, 'show'])
+        ->name('perfil.show');
+
+    Route::get('/perfil/editar', [PerfilController::class, 'edit'])
+        ->name('perfil.edit');
+
+    Route::put('/Perfil', [PerfilController::class, 'update'])
+        ->name('perfil.update');
 });
 
-Route::get('/nombre' ,[EmpresaController::class, 'index'])->name('empresa.index');
-Route::post('/nombre', [EmpresaController::class, 'guardar'])->name('empresa.guardar');
 
-Route::get('/materiales', function(){
+
+Route::get('/nombre', [EmpresaController::class, 'index'])
+    ->name('empresa.index');
+
+Route::post('/nombre', [EmpresaController::class, 'guardar'])
+    ->name('empresa.guardar');
+
+
+
+Route::get('/materiales', function () {
     return view('materiales');
 });
 
-Route::get('/recursos', [FinanzasController::class, 'index'])->name('recursos');
+Route::get('/recursos', [FinanzasController::class, 'index'])
+    ->name('recursos');
 
-Route::get('/preguntas-frecuentes', function(){
+
+
+Route::get('/recursosproducto', function () {
+    return view('recursosproducto');
+})->name('recursosproducto');
+Route::get('/recursos-servicio', function () {
+    return view('recursoServicio');
+});
+
+Route::get('/preguntas-frecuentes', function () {
     return view('preguntasRespuestas');
 });
 
-Route::get('/terminos', function(){
-    return view('terminos');
-});
-
-
-Route::get('/calculos', function(){
+Route::get('/calculos', function () {
     return view('calculos');
 });
 
-Route::get('/resumen', function(){
+Route::get('/resumen', function () {
     return view('resumen');
 });
 
-Route::get('/calculoServicio', function(){
+Route::get('/calculoServicio', function () {
     return view('calculoServicio');
 });
 

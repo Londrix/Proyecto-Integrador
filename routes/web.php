@@ -95,9 +95,11 @@ Route::get('/calculos', function () {
     return view('calculos');
 });
 
-Route::get('/resumen', function () {
-    return view('resumen');
-});
+use App\Http\Controllers\ResumenController;
+
+Route::get('/resumen', [ResumenController::class, 'index']);
+
+Route::get('/resumen/pdf', [ResumenController::class, 'generarPDF']);
 
 Route::get('/calculoServicio', function () {
     return view('calculoServicio');

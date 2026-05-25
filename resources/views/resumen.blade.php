@@ -118,7 +118,11 @@
         <!-- BOTONES -->
         <div class="botones">
             <a href="{{ asset('dashboard') }}" class="btn">Inicio</a>
-            <button class="btn">Guardar PDF</button>
+            
+<a href="{{ url('/resumen/pdf') }}" class="btn">
+    Guardar PDF
+</a>
+            <button class="btn btn-dia">Día en curso</button>
         </div>
 
     </div>

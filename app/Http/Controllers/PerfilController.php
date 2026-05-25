@@ -45,3 +45,4 @@ class PerfilController extends Controller
             ->with('success', 'Perfil actualizado correctamente.');
     }
 }
+

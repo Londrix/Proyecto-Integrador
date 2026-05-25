@@ -13,6 +13,10 @@ Route::get('/', function () {
 });
 
 
+Route::get('/recursosproducto', [FinanzasController::class, 'index']);
+
+Route::post('/recursos-producto', [FinanzasController::class, 'guardarProducto']);
+
 
 Route::view('/login', "auth.login")->name('login');
 Route::view('/registro', "auth.registro")->name('registro');

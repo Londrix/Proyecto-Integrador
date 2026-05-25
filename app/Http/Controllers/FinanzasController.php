@@ -3,31 +3,49 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class FinanzasController extends Controller
 {
+    /**
+     * Mostrar vista
+     */
     public function index()
     {
-        return view('recursos');
+        $recursos = DB::table('recursos_financieros')->get();
+
+        return view('recursosproducto', compact('recursos'));
     }
 
-    public function store(Request $request)
+    /**
+     * Guardar producto
+     */
+    public function guardarProducto(Request $request)
     {
-        // validación básica
         $request->validate([
-            'monto' => 'required|numeric|min:0',
-            'flujo' => 'required|numeric|min:0',
-            'fijos' => 'required|numeric|min:0',
-            'variables' => 'required|numeric|min:0',
+            'nombre_producto' => 'required',
+            'costo_produccion' => 'required|numeric',
+            'precio_venta' => 'required|numeric',
+            'cantidad' => 'required|numeric'
         ]);
 
-        session([
-            'monto' => $request->monto,
-            'flujo' => $request->flujo,
-            'fijos' => $request->fijos,
-            'variables' => $request->variables,
+        $ganancia = (
+            $request->precio_venta - $request->costo_produccion
+        ) * $request->cantidad;
+
+        DB::table('recursos_financieros')->insert([
+            'nombre_producto' => $request->nombre_producto,
+            'costo_produccion' => $request->costo_produccion,
+            'precio_venta' => $request->precio_venta,
+            'cantidad' => $request->cantidad,
+            'ganancia' => $ganancia,
+            'created_at' => now(),
+            'updated_at' => now()
         ]);
 
-        return redirect()->route('resumen');
+        return redirect()->back()->with(
+            'success',
+            'Producto guardado correctamente'
+        );
     }
 }

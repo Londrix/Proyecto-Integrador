@@ -11,20 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('recursos_financieros', function (Blueprint $table) {
-
+        Schema::create('recursos_producto', function (Blueprint $table){
             $table->id();
-
-            $table->string('nombre_producto');
-
-            $table->decimal('costo_produccion', 10, 2);
-
-            $table->decimal('precio_venta', 10, 2);
-
-            $table->integer('cantidad');
-
-            $table->decimal('ganancia', 10, 2);
-
+            $table->decimal('monto_inicial', 10, 2);
+            $table->decimal('costos_fijos', 10, 2);
+            //llave foranea de empresa
+            $table->unsignedBigInteger("id_empresa");
+            $table->foreign("id_empresa")->references("id_empresa")->on("empresa");
             $table->timestamps();
         });
     }
@@ -34,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('recursos_financieros');
+        Schema::dropIfExists('recursos_producto');
     }
 };

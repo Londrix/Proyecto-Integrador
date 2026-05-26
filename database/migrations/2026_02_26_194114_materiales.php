@@ -23,9 +23,6 @@ return new class extends Migration
             $table->unsignedBigInteger("id_empresa");
             $table->foreign("id_empresa")->references("id_empresa")->on("empresa");
             
-            //llave foranea de la tabla recursos_clave
-            $table->unsignedBigInteger("id_recursos_clave");
-            $table->foreign("id_recursos_clave")->references("id_recursos_clave")->on("recursos_clave");
         });
     }
 
@@ -34,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('materiales');
     }
 };

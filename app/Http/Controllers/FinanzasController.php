@@ -18,8 +18,11 @@ class FinanzasController extends Controller
     }
 
     /**
-     * Guardar producto
+     Las siguientes son dos funciones, una para los recursos financieros del producto y otro por si es servicio, 
+     cada una con su respectiva validación y guardado en la base de datos
      */
+    
+     //funcion de guardado de producto
     public function guardarProducto(Request $request)
     {
         $request->validate([
@@ -46,6 +49,35 @@ class FinanzasController extends Controller
         return redirect()->back()->with(
             'success',
             'Producto guardado correctamente'
+        );
+    }
+
+    //funcion de guardado de servicio
+    public function guardarServicio(Request $request)
+    {
+        $request->validate([
+            'monto_inicial' => 'required|numeric',
+            'flujo_mensual' => 'required|numeric',
+            'costos_fijos' => 'required|numeric'
+        ]);
+
+        $ganancia = (
+            $request->flujo_mensual - $request->costos_fijos
+        ) * $request->cantidad_servicio;
+
+        DB::table('recursos_financieros')->insert([
+            'nombre_servicio' => $request->nombre_servicio,
+            'costo_servicio' => $request->costo_servicio,
+            'precio_servicio' => $request->precio_servicio,
+            'cantidad_servicio' => $request->cantidad_servicio,
+            'ganancia' => $ganancia,
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+
+        return redirect()->back()->with(
+            'success',
+            'Servicio guardado correctamente'
         );
     }
 }

@@ -11,17 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create("recursos_clave", function (Blueprint $table) {
-
-            //campos de la tabla de recursos_clave
-            $table->bigIncrements("id_recursos_clave");
-            $table->string("fisicos", 200);
-            $table->string("humanos", 200);
-            $table->string("financieros", 200);
-
-            //llave foranea a la tabla empresa
+        Schema::create('recursos_servicio', function (Blueprint $table){
+            $table->id();
+            $table->decimal('monto_inicial', 10, 2);
+            $table->decimal('flujo_mensual', 10, 2);
+            $table->decimal('costos_fijos', 10, 2);
+            //llave foranea de empresa
             $table->unsignedBigInteger("id_empresa");
             $table->foreign("id_empresa")->references("id_empresa")->on("empresa");
+            $table->timestamps();
         });
     }
 
@@ -30,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("recursos_clave");
+        Schema::dropIfExists('recursos_servicio');
     }
 };

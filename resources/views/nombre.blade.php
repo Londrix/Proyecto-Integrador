@@ -49,8 +49,13 @@
   </div>
 
   <div class="field">
-    <label>¿Que Giro tendrá tu empresa?</label>
-    <input type="text" id="giro" name="giro" value="{{ old('giro', session('giro')) }}">
+     <label>¿Que Giro tendrá tu empresa?</label>
+    <select name="giro" id="giro" value="giro">
+          <option value="">Selecciona...</option>
+          <option value="Industrial">Industrial</option>
+          <option value="Comercial">Comercial</option>
+          <option value="Servicios">Servicios</option>
+    </select>
   </div>
 
   <div class="actions">

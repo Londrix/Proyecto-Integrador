@@ -24,18 +24,13 @@ class Material extends Model
         'cantidad',
         'precio',
         'id_empresa',
-        'id_recursos_clave'
     ];
 
 
     public function empresa()
     {
-        return $this->belongsTo(Empresa::class, 'id_empresa', 'id_empresa');
+        return $this->belongsTo(Empresa::class, 'id_empresa');
     }
 
-    
-    public function recursoClave()
-    {
-        return $this->belongsTo(RecursosClave::class, 'id_recursos_clave', 'id_recursos_clave');
-    }
+
 }

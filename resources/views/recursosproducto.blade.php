@@ -146,8 +146,6 @@ body{
 
 <body>
 
-<h3 class="titulo-page">Recursos</h3>
-
 <div class="contenedor">
 
     <div class="card">
@@ -167,45 +165,38 @@ body{
         </div>
 
         <!-- FORM -->
-        <div class="form">
+<form class="form" action="{{ route('recursos.producto.guardar') }}" method="POST">
+    @csrf
 
-            <div class="fila">
-
-                <label>Monto inicial</label>
-
-                <div class="input-box">
-                    <span>$</span>
-                    <input type="number">
-                </div>
-
-            </div>
-
-            <div class="fila">
-
-                <label>Costos fijos</label>
-
-                <div class="input-box">
-                    <span>$</span>
-                    <input type="number">
-                </div>
-
-            </div>
-
+    <div class="fila">
+        <label>Monto inicial</label>
+        <div class="input-box">
+            <span>$</span>
+            <input type="number" name="monto_inicial" required>
         </div>
+    </div>
 
-        <!-- BOTONES -->
-        <div class="botones">
-
-            <a href="{{ url('/materiales') }}" class="btn">
-                ⬅ Anterior
-            </a>
-
-            <a href="{{ url('/calculos') }}" class="btn">
-                Siguiente ➡
-            </a>
-
+    <div class="fila">
+        <label>Costos fijos</label>
+        <div class="input-box">
+            <span>$</span>
+            <input type="number" name="costos_fijos" required>
         </div>
+    </div>
 
+    <div class="botones">
+
+        <a href="{{ route('oferta.index') }}" class="btn">
+            ⬅ Anterior
+        </a>
+
+        <button type="submit" class="btn" style="border: none; cursor: pointer;">
+            Siguiente ➡
+        </button>
+
+    </div>
+
+</form>
     </div>
 
 </div>

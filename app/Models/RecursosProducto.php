@@ -22,12 +22,12 @@ class RecursosProducto extends Model
     protected $fillable = [
         'monto_inicial',
         'costos_fijos',
-        'empresa_id'
+        'id_empresa'
     ];
 
    
     public function empresa()
     {
-        return $this->belongsTo(Empresa::class, 'empresa_id', 'id');
+        return $this->belongsTo(Empresa::class, 'id_empresa', 'id');
     }
 }

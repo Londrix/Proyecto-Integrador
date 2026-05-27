@@ -57,7 +57,7 @@ class OfertaController extends Controller
         session(['id_empresa' => $empresa->id_empresa]);
 
         // Redirigir a la siguiente vista
-        return redirect()->route('recursos')
+        return redirect()->route('recursos.index')
             ->with('success', 'Oferta creada correctamente. Ahora puedes agregar detalles.');
     }
 

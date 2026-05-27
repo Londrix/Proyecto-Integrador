@@ -12,12 +12,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-
-Route::get('/recursosproducto', [FinanzasController::class, 'index']);
-
-Route::post('/recursos-producto', [FinanzasController::class, 'guardarProducto']);
-
-
 Route::view('/login', "auth.login")->name('login');
 Route::view('/registro', "auth.registro")->name('registro');
 
@@ -77,19 +71,16 @@ Route::post('/nombre', [EmpresaController::class, 'guardar'])
 
 Route::get('/materiales', function () {
     return view('materiales');
-});
+})->name('materiales');
 
+//rutas del controlador de finanzas con las vistas de recursos 
 Route::get('/recursos', [FinanzasController::class, 'index'])
-    ->name('recursos');
+    ->name('recursos.index');
 
+// Rutas para procesar los formularios de guardado de finanzas
+Route::post('/recursos-producto/guardar', [FinanzasController::class, 'guardarProducto'])->name('recursos.producto.guardar');
+Route::post('/recursos-servicio/guardar', [FinanzasController::class, 'guardarServicio'])->name('recursos.servicio.guardar');
 
-
-Route::get('/recursosproducto', function () {
-    return view('recursosproducto');
-})->name('recursosproducto');
-Route::get('/recursos-servicio', function () {
-    return view('recursoServicio');
-});
 
 Route::get('/preguntas-frecuentes', function () {
     return view('preguntasRespuestas');

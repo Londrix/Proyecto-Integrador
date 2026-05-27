@@ -82,143 +82,105 @@
 </head>
 
 <body>
+    <body>
 
 <div class="container py-4">
 
     <div class="card-custom p-4">
 
-        <!-- TITULO -->
         <div class="d-flex align-items-center gap-3 mb-3">
-
-            <div class="icon">
-                💼
-            </div>
-
-            <h1 class="title-main">
-                Recursos Servicio
-            </h1>
-
+            <div class="icon">💼</div>
+            <h1 class="title-main">Recursos Servicio</h1>
         </div>
 
-        <!-- MENSAJE -->
         <div class="alert-custom mb-4">
             💡 Registra los recursos necesarios para brindar tu servicio de manera sostenible.
         </div>
 
-        <!-- MONTO INICIAL -->
-        <div class="row row-item align-items-center">
-
-            <div class="col-md-6 d-flex align-items-center gap-3">
-
-                <div class="icon">💲</div>
-
-                <div>
-                    <h5 class="fw-bold">Monto inicial</h5>
-                    <small>Capital inicial para comenzar</small>
+        <form action="{{ route('recursos.servicio.guardar') }}" method="POST">
+            @csrf <div class="row row-item align-items-center">
+                <div class="col-md-6 d-flex align-items-center gap-3">
+                    <div class="icon">💲</div>
+                    <div>
+                        <h5 class="fw-bold">Monto inicial</h5>
+                        <small>Capital inicial para comenzar</small>
+                    </div>
                 </div>
-
-            </div>
-
-            <div class="col-md-6">
-                <div class="input-group">
-                    <span class="input-group-text">$</span>
-                    <input type="number" class="form-control" placeholder="0.00">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" name="monto_inicial" class="form-control" placeholder="0.00" required>
+                    </div>
                 </div>
             </div>
 
-        </div>
-
-        <!-- FLUJO MENSUAL -->
-        <div class="row row-item align-items-center">
-
-            <div class="col-md-6 d-flex align-items-center gap-3">
-
-                <div class="icon">📈</div>
-
-                <div>
-                    <h5 class="fw-bold">Flujo mensual estimado</h5>
-                    <small>Ingreso aproximado mensual</small>
+            <div class="row row-item align-items-center">
+                <div class="col-md-6 d-flex align-items-center gap-3">
+                    <div class="icon">📈</div>
+                    <div>
+                        <h5 class="fw-bold">Flujo mensual estimado</h5>
+                        <small>Ingreso aproximado mensual</small>
+                    </div>
                 </div>
-
-            </div>
-
-            <div class="col-md-6">
-                <div class="input-group">
-                    <span class="input-group-text">$</span>
-                    <input type="number" class="form-control" placeholder="0.00">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" name="flujo_mensual" class="form-control" placeholder="0.00" required>
+                    </div>
                 </div>
             </div>
 
-        </div>
-
-        <!-- COSTOS FIJOS -->
-        <div class="row row-item align-items-center">
-
-            <div class="col-md-6 d-flex align-items-center gap-3">
-
-                <div class="icon">🧾</div>
-
-                <div>
-                    <h5 class="fw-bold">Costos fijos</h5>
-                    <small>Gastos mensuales constantes</small>
+            <div class="row row-item align-items-center">
+                <div class="col-md-6 d-flex align-items-center gap-3">
+                    <div class="icon">🧾</div>
+                    <div>
+                        <h5 class="fw-bold">Costos fijos</h5>
+                        <small>Gastos mensuales constantes</small>
+                    </div>
                 </div>
-
-            </div>
-
-            <div class="col-md-6">
-                <div class="input-group">
-                    <span class="input-group-text">$</span>
-                    <input type="number" class="form-control" placeholder="0.00">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" name="costos_fijos" class="form-control" placeholder="0.00" required>
+                    </div>
                 </div>
             </div>
 
-        </div>
-
-        <!-- MATERIALES -->
-        <div class="row row-item align-items-center">
-
-            <div class="col-md-6 d-flex align-items-center gap-3">
-
-                <div class="icon">❓</div>
-
-                <div>
-                    <h5 class="fw-bold">¿Requiere materiales?</h5>
+            <div class="row row-item align-items-center">
+                <div class="col-md-6 d-flex align-items-center gap-3">
+                    <div class="icon">❓</div>
+                    <div>
+                        <h5 class="fw-bold">¿Requiere materiales?</h5>
+                    </div>
                 </div>
-
+                <div class="col-md-6 d-flex gap-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="requiere_materiales" value="1" id="si_mat">
+                        <label class="form-check-label" for="si_mat">Sí requiere</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="requiere_materiales" value="0" id="no_mat" checked>
+                        <label class="form-check-label" for="no_mat">No requiere</label>
+                    </div>
+                </div>
             </div>
 
-            <div class="col-md-6 d-flex gap-4">
+            <div class="d-flex justify-content-center gap-4 mt-4">
+                <a href="{{ route('oferta.index') }}" class="btn-custom text-decoration-none d-flex align-items-center">
+                    ⬅ Anterior
+                </a>
 
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="materiales">
-                    <label class="form-check-label">Sí requiere</label>
-                </div>
-
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="materiales">
-                    <label class="form-check-label">No requiere</label>
-                </div>
-
+                <button type="submit" class="btn-custom">
+                    Siguiente ➡
+                </button>
             </div>
 
-        </div>
-
-        <!-- BOTONES -->
-        <div class="d-flex justify-content-center gap-4 mt-4">
-
-            <button class="btn-custom">
-                ⬅ Anterior
-            </button>
-
-            <button class="btn-custom">
-                Siguiente ➡
-            </button>
-
-        </div>
-
-    </div>
+        </form> </div>
 
 </div>
 
 </body>
+</body>
+
+
 </html>

@@ -32,11 +32,11 @@ class FinanzasController extends Controller
     }
 
     /**
-     Las siguientes son dos funciones, una para los recursos financieros del producto y otro por si es servicio, 
-     cada una con su respectiva validación y guardado en la base de datos
+     * Las siguientes son dos funciones, una para los recursos financieros del producto y otro por si es servicio, 
+     * cada una con su respectiva validación y guardado en la base de datos
      */
     
-     //funcion de guardado de producto
+    // Función de guardado de producto
     public function guardarProducto(Request $request)
     {
         $request->validate([
@@ -56,7 +56,7 @@ class FinanzasController extends Controller
     }
 
     public function guardarServicio(Request $request)
-{
+    {
     
     $request->validate([
         'monto_inicial' => 'required|numeric',
@@ -85,5 +85,3 @@ class FinanzasController extends Controller
     }
 }
 }
-
-  

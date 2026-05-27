@@ -7,6 +7,7 @@ use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\TerminosController;
 use App\Http\Controllers\FinanzasController;
+use App\Http\Controllers\MaterialesController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -68,10 +69,8 @@ Route::post('/nombre', [EmpresaController::class, 'guardar'])
     ->name('empresa.guardar');
 
 
-
-Route::get('/materiales', function () {
-    return view('materiales');
-})->name('materiales');
+Route::get('/materiales', [MaterialesController::class, 'index'])->name('materiales');
+Route::post('/materiales/guardar', [MaterialesController::class, 'guardar'])->name('materiales.guardar');
 
 //rutas del controlador de finanzas con las vistas de recursos 
 Route::get('/recursos', [FinanzasController::class, 'index'])
@@ -88,7 +87,7 @@ Route::get('/preguntas-frecuentes', function () {
 
 Route::get('/calculos', function () {
     return view('calculos');
-});
+})->name('calculos');
 
 use App\Http\Controllers\ResumenController;
 

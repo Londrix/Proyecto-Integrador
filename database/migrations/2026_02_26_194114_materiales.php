@@ -15,14 +15,17 @@ return new class extends Migration
             //elementos de la tabla de materiales
             $table->bigIncrements("id_materiales");
             $table->string("nombre", 200);
-            $table->enum("tipo", ["directo","indirectos", "utensilio"]);
-            $table->decimal("cantidad",10,2);
-            $table->decimal("precio",10,2);
+            $table->enum("tipo", ["Directo","Indirectos", "Utensilio"]);
+            $table->decimal("cantidad", 10, 2);
+            $table->string("unidad_medida", 50);
+            $table->decimal("precio_unitario", 10, 2);
+            $table->decimal("costo_total", 10, 2);
 
             //llave foranea a la tabla empresa
             $table->unsignedBigInteger("id_empresa");
             $table->foreign("id_empresa")->references("id_empresa")->on("empresa");
-            
+
+            $table->timestamps();
         });
     }
 

@@ -30,7 +30,6 @@ class EmpresaController extends Controller
     session([
         'empresa' => $request->empresa,
         'giro' => $request->giro,
-        'id_empresa' => $empresa->id_empresa,
     ]);
 
     return redirect()->route('oferta.index');

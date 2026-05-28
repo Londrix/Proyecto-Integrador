@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
+    // Función de registro de usuario
     public function register(Request $request){
         //validar los datos del formulario
 
@@ -22,7 +23,7 @@ class LoginController extends Controller
         return redirect()->route('login')->with('success', 'Registro exitoso. Por favor, inicia sesión.');
 
     }
-
+    // Función de inicio de sesión
     public function login (Request $request){
         //validacion de los datos del formulario
         $credentials = [
@@ -30,9 +31,10 @@ class LoginController extends Controller
             "password" => $request->password,
 
         ];
-
+        
         $remember = ($request->has('remember') ? true : false);
 
+        // Intentamos autenticar al usuario con las credenciales proporcionadas
         if(Auth::attempt($credentials, $remember)){
             $request->session()->regenerate();
 
@@ -43,7 +45,7 @@ class LoginController extends Controller
         }
 
     }
-
+    // Función de cierre de sesión
     public function logout (Request $request){
         Auth::logout();
         $request->session()->invalidate();

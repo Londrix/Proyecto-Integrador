@@ -27,7 +27,7 @@ class ManoObra extends Model
      
     public function oferta(): BelongsTo
     {
-        // Parametros: (Modelo Relacionado, llave_foranea_local, llave_en_tabla_oferta)
+        // Relación: Una mano de obra pertenece a una oferta
         return $this->belongsTo(Oferta::class, 'oferta_id', 'id_oferta');
     }
 }

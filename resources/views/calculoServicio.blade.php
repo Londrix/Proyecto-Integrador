@@ -131,24 +131,24 @@
         // Si faltan horas productivas para evitar dividir entre cero, salimos
         if (horasMes <= 0) return;
 
-        // 📊 FÓRMULAS DEL PDF PROCESADAS EN TIEMPO REAL
+        // formulas en tiempo real
         
-        // 1. Costo por hora
+        // Costo por hora
         const costoPorHora = (ingresoDeseado + costosFijosMensuales) / horasMes;
         
-        // 2. Costo de mano de obra
+        // Costo de mano de obra
         const costoManoObra = costoPorHora * horasDuracion;
         
-        // 3. Costo operativo total
+        // Costo operativo total
         const costoTotalServicio = materiales + costoManoObra;
         
-        // 4. Precio de venta sugerido con el margen aplicado
+        // Precio de venta sugerido con el margen aplicado
         let precioVentaFinal = 0;
         if (margenGanancia < 100) {
             precioVentaFinal = (costoTotalServicio / (100 - margenGanancia)) * 100;
         }
 
-        // 🔄 INYECTAR LOS RESULTADOS EN LAS TARJETAS VISUALES
+        // Actualizamos los resultados en la vista
         document.getElementById('lbl_costo_hora').innerText = costoPorHora.toFixed(2);
         document.getElementById('lbl_mano_obra').innerText = costoManoObra.toFixed(2);
         document.getElementById('lbl_costo_total').innerText = costoTotalServicio.toFixed(2);

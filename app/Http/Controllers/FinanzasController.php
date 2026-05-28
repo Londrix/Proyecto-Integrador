@@ -52,12 +52,14 @@ class FinanzasController extends Controller
             'updated_at' => now()
         ]);
 
+    // Redirige a la vista de materiales después de guardar los recursos del producto
         return redirect()->route('materiales')->with('success','Producto guardado correctamente');
     }
 
+    // Función de guardado de servicio
     public function guardarServicio(Request $request)
     {
-    
+    // Validamos los campos de entrada para el servicio
     $request->validate([
         'monto_inicial' => 'required|numeric',
         'flujo_mensual' => 'required|numeric',
@@ -65,7 +67,7 @@ class FinanzasController extends Controller
         'requiere_materiales' => 'required|in:0,1' 
     ]);
 
-    
+    // Guardamos los datos del servicio en la base de datos
     RecursosServicio::create([
         'monto_inicial' => $request->monto_inicial,
         'flujo_mensual' => $request->flujo_mensual,

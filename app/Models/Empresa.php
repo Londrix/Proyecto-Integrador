@@ -23,15 +23,11 @@ class Empresa extends Model
         'id_user', 
     ];
 
-    /**
-     * Relación: Una empresa pertenece a un usuario.
-     * Cambié 'hasMany' por 'belongsTo' porque la empresa tiene el 'id_usuario'.
-     */
+    // Relación con el modelo User (un usuario tiene una empresa)
     public function usuario(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user');
     }
 
-    // Indicar si el modelo usa timestamps (created_at, updated_at)
     public $timestamps = true;
 }

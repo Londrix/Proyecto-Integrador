@@ -8,9 +8,7 @@ use App\Models\Oferta;
 
 class ServicioController extends Controller
 {
-    /**
-     * Muestra la vista con los datos ya calculados y listos
-     */
+    // Función para mostrar la vista de cálculos y pasar el total de materiales
     public function index()
     {
         $id_empresa = session('id_empresa');
@@ -20,26 +18,24 @@ class ServicioController extends Controller
             return redirect()->route('empresa.index')->with('error', 'Por favor, selecciona una empresa primero.');
         }
 
-        // 1. Obtener los datos financieros registrados previamente en la tabla del servicio
+        // Jalamos los datos fijos del backend para mostrar en la vista de cálculos
         $recursoServicio = DB::table('recursos_servicio')->where('id_empresa', $id_empresa)->first();
 
         if (!$recursoServicio) {
             return redirect()->route('recursos.index')->with('error', 'Faltan los datos financieros base.');
         }
 
-        // 2. Calcular el total acumulado de materiales que se guardaron en el paso anterior
+        // Sumamos el valor total real de los materiales de la empresa (cantidad * precio)
         $totalMateriales = DB::table('materiales')->where('id_empresa', $id_empresa)->sum('costo_total');
 
         // Pasamos estos datos iniciales a la vista para que el usuario ingrese los campos restantes
         return view('calculoServicio', compact('recursoServicio', 'totalMateriales'));
     }
 
-    /**
-     * Procesa las fórmulas matemáticas del PDF y guarda el precio final
-     */
+    // Función para procesar el formulario de cálculos, validar y guardar el precio final
     public function calcularServicio(Request $request)
 {
-    // 1. Validamos los campos que envió el formulario definitivo
+    // Validamos las entradas numéricas
     $request->validate([
         'ingreso_deseado' => 'required|numeric|min:0',
         'horas_productivas_mes' => 'required|numeric|min:1',
@@ -50,7 +46,7 @@ class ServicioController extends Controller
     $id_empresa = session('id_empresa');
     $id_oferta = session('id_oferta');
 
-    // 2. Jalamos los datos fijos del backend para hacer el cálculo oficial de respaldo
+    // Volvemos a calcular el costo base de materiales de respaldo en el backend
     $recursoServicio = DB::table('recursos_servicio')->where('id_empresa', $id_empresa)->first();
     $costoFijoMensual = $recursoServicio ? $recursoServicio->costos_fijos : 0;
 
@@ -59,7 +55,7 @@ class ServicioController extends Controller
         ->selectRaw('SUM(cantidad * precio) as total')
         ->value('total') ?? 0;
 
-    // --- RECALCULO OFICIAL PARA BASE DE DATOS ---
+    // Calculamos el costo total del servicio sumando materiales y mano de obra
     $costoPorHora = ($request->ingreso_deseado + $costoFijoMensual) / $request->horas_productivas_mes;
     $costoManoObra = $costoPorHora * $request->horas_duracion_servicio;
     $costoTotalServicio = $totalMateriales + $costoManoObra;
@@ -67,7 +63,7 @@ class ServicioController extends Controller
     $factorMargen = 100 - $request->margen_ganancia;
     $precioVentaFinal = ($costoTotalServicio / $factorMargen) * 100;
 
-    // 3. ACTUALIZAR BASE DE DATOS: Guardamos todo en la tabla de oferta
+    // Actualizamos la oferta con el costo total, margen y precio de venta calculados
     DB::table('oferta')->where('id_oferta', $id_oferta)->update([
         'costo_total' => $costoTotalServicio,
         'margen_ganancia' => $request->margen_ganancia,
@@ -75,7 +71,7 @@ class ServicioController extends Controller
         'updated_at' => now()
     ]);
 
-    // 4. DIRECCIÓN DE ÉXITO: Lo mandamos directo a la ruta del resumen
+    // Redirigimos a la vista de resumen con un mensaje de éxito
     return redirect()->route('resumen')->with('success', '¡Simulación guardada y completada con éxito!');
 }
 }

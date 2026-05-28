@@ -23,6 +23,7 @@ class OfertaController extends Controller
         return view('oferta');
     }
 
+    //funcion de guardado de oferta, con validación de campos y redirección a la siguiente vista
     public function guardar(Request $request)
     {
         // Validar datos del formulario

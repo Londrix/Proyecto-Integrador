@@ -3,8 +3,11 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\ServicioController;
+use App\Http\Controllers\CalculosController;
 
+Route::get('/calculos', [CalculosController::class, 'index']);
 
+Route::post('/calculos', [CalculosController::class, 'calcular']);
 /*
 |--------------------------------------------------------------------------
 | Web Routes

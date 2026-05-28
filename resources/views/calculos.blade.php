@@ -39,57 +39,108 @@
 
                 <!-- DATOS -->
                 <div class="card">
-                    <div class="card-header">Datos del producto</div>
 
-                    <form method="GET" action="#">
+                    <div class="card-header">
+                        Datos del producto
+                    </div>
+
+                    <form action="/calculos" method="POST">
+
                         @csrf
 
                         <div class="form-row">
-                            <label>Costo total de producción ($)</label>
-                            <input type="text" name="costo" value="20.00">
+                            <label>
+                                Costo total de producción ($)
+                            </label>
+
+                            <input
+                                type="text"
+                                name="costo_total"
+                                value="{{ old('costo_total', '20.00') }}"
+                            >
                         </div>
 
                         <div class="form-row">
-                            <label>Cantidad de unidades</label>
-                            <input type="text" name="cantidad">
+                            <label>
+                                Cantidad de unidades
+                            </label>
+
+                            <input
+                                type="text"
+                                name="cantidad"
+                                value="{{ old('cantidad') }}"
+                            >
                         </div>
 
                         <div class="form-row">
-                            <label>Margen de ganancias (%)</label>
-                            <input type="text" name="margen">
+                            <label>
+                                Margen de ganancias (%)
+                            </label>
+
+                            <input
+                                type="text"
+                                name="margen_ganancia"
+                                value="{{ old('margen_ganancia') }}"
+                            >
                         </div>
 
                         <div class="btn-box">
-                            <a href="{{ asset('resumen') }}" class="btn">Finalizar y ver resumen</a>
+
+                            <button type="submit" class="btn">
+                                Calcular
+                            </button>
+
+                            <a href="{{ asset('resumen') }}" class="btn">
+                                Finalizar y ver resumen
                             </a>
-                            
+
                         </div>
+
                     </form>
+
                 </div>
 
                 <!-- RESULTADOS -->
                 <div class="card">
-                    <div class="card-header">Resultados</div>
+
+                    <div class="card-header">
+                        Resultados
+                    </div>
 
                     <div class="results">
 
                         <div class="left">
                             Costo por unidad:
-                            <span>${{ $costoUnidad ?? '0.00' }}</span>
+
+                            <span>
+                                ${{ session('costoUnidad') ?? '0.00' }}
+                            </span>
                         </div>
 
                         <div class="divider"></div>
 
                         <div class="right">
-                            <p>Precio de venta por unidad:
-                                <span>${{ $precioVenta ?? '0.00' }}</span>
+
+                            <p>
+                                Precio de venta por unidad:
+
+                                <span>
+                                    ${{ session('precioVenta') ?? '0.00' }}
+                                </span>
                             </p>
-                            <p>Ingreso total estimado:
-                                <span>${{ $ingresoTotal ?? '0.00' }}</span>
+
+                            <p>
+                                Ingreso total estimado:
+
+                                <span>
+                                    ${{ session('ingresoTotal') ?? '0.00' }}
+                                </span>
                             </p>
+
                         </div>
 
                     </div>
+
                 </div>
 
             </div>

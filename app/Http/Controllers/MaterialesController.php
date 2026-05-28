@@ -66,7 +66,7 @@ class MaterialesController extends Controller
                     'tipo' => $mat['tipo'],
                     'cantidad' => $mat['cantidad'],
                     'unidad_medida' => $mat['unidad_medida'],
-                    'precio_unitario' => $mat['precio'],
+                    'precio' => $mat['precio'],
                     'costo_total' => $mat['cantidad'] * $mat['precio'],
                     'created_at' => now(),
                     'updated_at' => now()
@@ -74,7 +74,17 @@ class MaterialesController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('calculos')->with('success', 'Materiales guardados y procesados de forma correcta.');
+
+            // Redirige según el tipo de oferta (giro) para mostrar los cálculos correspondientes
+            if ($giro === 'producto') {
+                // Si es producto, lo enviamos a la ruta de los cálculos del producto
+                return redirect()->route('calculos')
+                    ->with('success', 'Materiales del producto guardados de forma correcta.');
+            } else {
+                // Si es servicio, lo enviamos a la ruta de los cálculos del servicio
+                return redirect()->route('calculos.servicio')
+                    ->with('success', 'Materiales del servicio guardados de forma correcta.');
+            }
 
         } catch (\Exception $e) {
             DB::rollBack();

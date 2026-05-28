@@ -13,26 +13,28 @@ class ProductoController extends Controller
 
     public function calcular(Request $request)
     {
-        $request->validate([
-            'costo' => 'required|numeric|min:1',
-            'cantidad' => 'required|numeric|min:1',
-            'margen' => 'required|numeric|min:0'
-        ]);
+        $costoTotal = $request->costo_total;
 
-        $costo = $request->costo;
         $cantidad = $request->cantidad;
-        $margen = $request->margen;
 
-        $costoUnidad = $costo / $cantidad;
+        $margenGanancia = $request->margen_ganancia;
 
-        $precioVenta = $costoUnidad + ($costoUnidad * ($margen / 100));
+        $costoUnidad = $costoTotal / $cantidad;
+
+        $precioVenta = (
+            $costoTotal / (100 - $margenGanancia)
+        ) * 100;
 
         $ingresoTotal = $precioVenta * $cantidad;
 
-        return view('calculos', compact(
-            'costoUnidad',
-            'precioVenta',
-            'ingresoTotal'
-        ));
+        return back()->with([
+
+            'costoUnidad' => number_format($costoUnidad, 2),
+
+            'precioVenta' => number_format($precioVenta, 2),
+
+            'ingresoTotal' => number_format($ingresoTotal, 2)
+
+        ]);
     }
 }

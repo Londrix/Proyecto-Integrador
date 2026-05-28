@@ -22,6 +22,7 @@ class Material extends Model
         'nombre',
         'tipo',
         'cantidad',
+        'unidad_medida',
         'precio',
         'id_empresa',
     ];

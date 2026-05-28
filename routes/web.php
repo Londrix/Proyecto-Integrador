@@ -8,6 +8,9 @@ use App\Http\Controllers\EmpresaController;
 use App\Http\Controllers\TerminosController;
 use App\Http\Controllers\FinanzasController;
 use App\Http\Controllers\MaterialesController;
+use App\Http\Controllers\ResumenController;
+use App\Http\Controllers\ServicioController;
+use App\Http\Controllers\ProductoController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -85,19 +88,16 @@ Route::get('/preguntas-frecuentes', function () {
     return view('preguntasRespuestas');
 });
 
-Route::get('/calculos', function () {
-    return view('calculos');
-})->name('calculos');
 
-use App\Http\Controllers\ResumenController;
+//rutas de los calculos 
+Route::get('/calculos-producto', [ProductoController::class, 'index'])->name('calculos.producto');
+Route::get('/calculos-producto', [ProductoController::class, 'calcular'])->name('calculos.producto');
+Route::get('/calculos-servicio', [ServicioController::class, 'index'])->name('calculos.servicio');
+Route::post('/calculos-servicio/calcular', [ServicioController::class, 'calcularServicio'])->name('calculos.servicio.calcular');
 
-Route::get('/resumen', [ResumenController::class, 'index']);
+Route::get('/resumen', [ResumenController::class, 'index'])->name('resumen');
 
-Route::get('/resumen/pdf', [ResumenController::class, 'generarPDF']);
-
-Route::get('/calculoServicio', function () {
-    return view('calculoServicio');
-});
+Route::get('/resumen/pdf', [ResumenController::class, 'generarPDF'])->name('resumen.pdf');
 
 
 Route::get('/terminos', [TerminosController::class, 'index'])

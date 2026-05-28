@@ -18,7 +18,7 @@ return new class extends Migration
             $table->enum("tipo", ["Directo","Indirectos", "Utensilio"]);
             $table->decimal("cantidad", 10, 2);
             $table->string("unidad_medida", 50);
-            $table->decimal("precio_unitario", 10, 2);
+            $table->decimal("precio", 10, 2);
             $table->decimal("costo_total", 10, 2);
 
             //llave foranea a la tabla empresa

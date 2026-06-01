@@ -1,0 +1,138 @@
+/* ==========================================================================
+   1. VARIABLES DE ENTORNO (Colores y Tipografías)
+   ========================================================================== */
+:root {
+    /* Paleta de Fuentes */
+    --font-titles: 'Oswald', sans-serif;
+    --font-body: 'Quicksand', sans-serif;
+
+    /* Paleta de Colores Base */
+    --color-dark: #1e1e1e;
+    --color-white: #fbfff6;
+    --color-accent: #F5AD75;
+    --color-bg-app: #EFF7E5;
+    --color-success: #9EC482;
+    --color-info: #D1FAFF;
+    --color-fondo: #FFF0CF;
+    
+
+    /* Roles del Sistema */
+    --text-main: var(--color-dark);
+    --body-bg: var(--color-fondo);
+    --card-bg: var(--color-bg-app);
+}
+
+/* ==========================================================================
+   2. RESET & NORMALIZACIÓN
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Aplicamos Quicksand como la letra común por defecto en TODO el sitio */
+body {
+    font-family: var(--font-body);
+    font-weight: 400; /* Regular */
+    background-color: var(--body-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   3. ESTILOS DE TIPOGRAFÍA (Títulos Importantes con Oswald)
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-titles);
+    font-weight: 500; /* Medium para títulos ordenados */
+    text-transform: uppercase; /* Opcional: Oswald luce excelente en mayúsculas */
+    letter-spacing: 0.5px;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 1.5rem; font-weight: 700; }
+h2 { font-size: 2rem; margin-bottom: 1.2rem; }
+h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+/* Forzar inputs y componentes a usar la fuente común y no la del navegador */
+input, button, select, textarea {
+    font-family: var(--font-body);
+}
+
+
+/* ==========================================================================
+   MINI TAILWIND CSS (Clases de Utilidad Atómicas)
+   ========================================================================== */
+
+/* Layouts & Flexbox / Grid */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.grid { display: grid; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+
+/* Grids Responsivos */
+.grid-cols-1 { grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+    .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Espaciados (Margins & Paddings) */
+.min-h-screen { min-height: 100vh; }
+.w-full { width: 100%; }
+.p-5 { padding: 20px; }
+.p-8 { padding: 32px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-5 { margin-bottom: 20px; }
+.mb-6 { margin-bottom: 24px; }
+
+/* Estilos Visuales (Backgrounds, Borders, Radii) */
+.bg-white { background-color: var(--color-white); }
+.bg-crema { background-color: var(--color-bg-app); }
+.bg-verde { background-color: var(--color-success); }
+.rounded-lg { border-radius: 8px; }
+.rounded-xl { border-radius: 16px; }
+.border-transparent { border: 1.5px solid transparent; }
+.shadow-lg { box-shadow: 0 10px 25px rgba(39, 30, 34, 0.06); }
+
+/* Tipografía & Textos */
+.text-center { text-align: center; }
+.text-sm { font-size: 0.875rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.italic { font-style: italic; }
+.uppercase { text-transform: uppercase; }
+.tracking-wider { letter-spacing: 0.5px; }
+.no-underline { text-transform: none; }
+
+/* Comportamientos interactivos personalizados */
+.input-custom {
+    font-size: 1rem;
+    font-family: var(--font-body);
+    transition: all 0.2s ease;
+}
+.input-custom:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(245, 173, 117, 0.2);
+}
+
+.btn-custom {
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+.btn-custom:hover { background-color: #8bb36f; }

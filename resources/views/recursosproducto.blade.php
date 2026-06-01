@@ -1,205 +1,103 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recursos Productos</title>
+@extends('layouts.app')
 
-<style>
+@section('title', 'Recursos del Producto | Azzienda')
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: Arial, Helvetica, sans-serif;
-}
+@section('styles')
+{{-- Eliminamos las dependencias viejas de CSS externo --}}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+@endsection
 
-body{
-    background:#1f1f1f;
-    padding:10px;
-}
+@section('content')
+<div class="flex min-h-screen bg-white" style="width: 100vw; overflow-x: hidden;">
 
-/* TEXTO SUPERIOR */
+    <aside class="flex flex-col justify-between p-5" 
+           style="width: 260px; background-color: var(--color-dark); min-height: 100vh; flex-shrink: 0;">
+        <div>
+            <h2 class="uppercase tracking-wider mb-6" style="color: var(--color-info); font-size: 1.8rem; font-family: var(--font-titles);">
+                Azzienda
+            </h2>
 
-.titulo-page{
-    color:#8d8d8d;
-    font-size:20px;
-    margin-bottom:10px;
-}
-
-/* CONTENEDOR AZUL */
-
-.contenedor{
-    background:#18d2e3;
-    border-radius:25px;
-    padding:18px;
-}
-
-/* CARD BLANCA */
-
-.card{
-    background:#f5f5f5;
-    border-radius:15px;
-    padding:30px 35px;
-}
-
-/* TITULO */
-
-.titulo{
-    display:flex;
-    align-items:center;
-    gap:15px;
-    margin-bottom:25px;
-}
-
-.titulo img{
-    width:45px;
-}
-
-.titulo h2{
-    font-size:34px;
-    color:#111;
-}
-
-/* ALERTA */
-
-.info{
-    background:#fff2b6;
-    padding:16px;
-    border-radius:8px;
-    margin-bottom:40px;
-    font-size:17px;
-    font-weight:bold;
-    color:#222;
-}
-
-/* FORMULARIO */
-
-.form{
-    width:100%;
-}
-
-.fila{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:30px 0;
-    border-bottom:1px solid #d7d7d7;
-}
-
-.fila label{
-    font-size:22px;
-    font-weight:bold;
-    color:#222;
-}
-
-.input-box{
-    position:relative;
-}
-
-.input-box span{
-    position:absolute;
-    left:15px;
-    top:50%;
-    transform:translateY(-50%);
-    font-size:22px;
-    color:#444;
-}
-
-.input-box input{
-    width:285px;
-    height:42px;
-    border:1px solid #cfcfcf;
-    border-radius:8px;
-    padding-left:35px;
-    font-size:18px;
-    background:white;
-    outline:none;
-}
-
-/* BOTONES */
-
-.botones{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    margin-top:35px;
-}
-
-.btn{
-    background:#ffb300;
-    color:white;
-    text-decoration:none;
-    padding:14px 35px;
-    border-radius:8px;
-    font-size:18px;
-    font-weight:bold;
-    transition:.3s;
-}
-
-.btn:hover{
-    transform:scale(1.05);
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="contenedor">
-
-    <div class="card">
-
-        <!-- TITULO -->
-        <div class="titulo">
-
-            <img src="https://cdn-icons-png.flaticon.com/512/2331/2331941.png">
-
-            <h2>Recursos Productos</h2>
-
+            <ul class="flex flex-col gap-3" style="list-style: none; padding: 0;">
+                <li>
+                    <a href="{{ route('dashboard') }}" class="text-sm font-semibold no-underline rounded-lg flex items-center gap-3 w-full" 
+                       style="color: var(--color-white); padding: 12px 15px; background-color: rgba(255,255,255,0.05); transition: background 0.2s;">
+                        <i class="fa-solid fa-house" style="color: var(--color-accent);"></i> Inicio
+                    </a>
+                </li>
+            </ul>
         </div>
 
-        <!-- ALERTA -->
-        <div class="info">
-            💡 Estos datos son la clave de la salud financiera y sostenibilidad del negocio.
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+            <a href="{{ route('perfil.show') }}" class="text-sm font-bold no-underline flex items-center gap-3" 
+               style="color: var(--color-accent); font-family: var(--font-body);">
+                <i class="fa-solid fa-circle-user" style="font-size: 1.2rem;"></i> Perfil
+            </a>
         </div>
+    </aside>
 
-        <!-- FORM -->
-<form class="form" action="{{ route('recursos.producto.guardar') }}" method="POST">
-    @csrf
 
-    <div class="fila">
-        <label>Monto inicial</label>
-        <div class="input-box">
-            <span>$</span>
-            <input type="number" name="monto_inicial" required>
+    <main class="flex flex-col items-center justify-center w-full p-5" style="background-color: var(--color-white);">
+
+        <div class="bg-crema rounded-xl p-8 shadow-lg w-full" style="max-width: 700px;">
+
+            <div class="flex items-center gap-3 mb-4" style="border-bottom: 2px solid rgba(39, 30, 34, 0.05); padding-bottom: 15px;">
+                <span style="font-size: 2rem; color: var(--color-dark);">📦</span>
+                <h3 style="font-size: 1.6rem; color: var(--color-dark); text-transform: none; margin: 0;">
+                    Recursos Productos
+                </h3>
+            </div>
+
+            <div class="rounded-lg p-4 mb-5" style="background-color: var(--color-info); border-left: 5px solid #A2EBF3; font-family: var(--font-body); color: var(--color-dark); font-size: 0.95rem; font-weight: 600;">
+                💡 Estos datos son la clave de la salud financiera y sostenibilidad del negocio.
+            </div>
+
+            <form action="{{ route('recursos.producto.guardar') }}" method="POST" class="flex flex-col gap-4">
+                @csrf
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center" style="padding-bottom: 15px; border-bottom: 1px solid rgba(39, 30, 34, 0.04);">
+                    <div class="flex items-center gap-3">
+                        <span style="font-size: 1.3rem; opacity: 0.7;">💲</span>
+                        <div>
+                            <h5 class="font-bold" style="margin: 0; font-size: 1rem; color: var(--color-dark); font-family: var(--font-body);">Monto inicial</h5>
+                            <small class="text-muted" style="font-size: 0.8rem; opacity: 0.7;">Capital inicial invertido en mercancía</small>
+                        </div>
+                    </div>
+                    <div class="relative w-full">
+                        <span class="absolute font-bold" style="left: 15px; top: 50%; transform: translateY(-50%); color: var(--color-dark); opacity: 0.5;">$</span>
+                        <input type="number" step="0.01" name="monto_inicial" class="w-full p-5 border-transparent bg-white rounded-lg input-custom" style="padding-left: 30px;" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center" style="padding-bottom: 10px;">
+                    <div class="flex items-center gap-3">
+                        <span style="font-size: 1.3rem; opacity: 0.7;">🧾</span>
+                        <div>
+                            <h5 class="font-bold" style="margin: 0; font-size: 1rem; color: var(--color-dark); font-family: var(--font-body);">Costos fijos</h5>
+                            <small class="text-muted" style="font-size: 0.8rem; opacity: 0.7;">Gastos operativos constantes de la empresa</small>
+                        </div>
+                    </div>
+                    <div class="relative w-full">
+                        <span class="absolute font-bold" style="left: 15px; top: 50%; transform: translateY(-50%); color: var(--color-dark); opacity: 0.5;">$</span>
+                        <input type="number" step="0.01" name="costos_fijos" class="w-full p-5 border-transparent bg-white rounded-lg input-custom" style="padding-left: 30px;" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 15px; padding-top: 20px; border-top: 1px solid rgba(39, 30, 34, 0.05);">
+                    
+                    <a href="{{ route('oferta.index') }}" class="text-sm font-bold no-underline rounded-lg text-center btn-custom" 
+                       style="color: var(--color-dark); padding: 10px 20px; border: 1.5px solid var(--color-dark); display: inline-block; min-width: 110px;">
+                        ⬅ Anterior
+                    </a>
+                    
+                    <button type="submit" class="text-sm font-bold rounded-lg btn-custom uppercase tracking-wider" 
+                            style="background-color: var(--color-success); color: var(--color-dark); padding: 11px 24px; border: none; min-width: 130px; font-family: var(--font-titles); font-size: 1.1rem; cursor: pointer;">
+                        Siguiente ➡
+                    </button>
+                </div>
+
+            </form>
         </div>
-    </div>
-
-    <div class="fila">
-        <label>Costos fijos</label>
-        <div class="input-box">
-            <span>$</span>
-            <input type="number" name="costos_fijos" required>
-        </div>
-    </div>
-
-    <div class="botones">
-
-        <a href="{{ route('oferta.index') }}" class="btn">
-            ⬅ Anterior
-        </a>
-
-        <button type="submit" class="btn" style="border: none; cursor: pointer;">
-            Siguiente ➡
-        </button>
-
-    </div>
-
-</form>
-    </div>
+    </main>
 
 </div>
-
-</body>
-</html>
+@endsection

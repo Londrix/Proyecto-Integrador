@@ -1,221 +1,160 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Términos y condiciones</title>
+@extends('layouts.app')
 
-    <link rel="stylesheet" href="{{ asset('css/terminos.css') }}">
-</head>
+@section('title', 'Términos y Condiciones')
 
-<body>
+@section('content')
+<div class="flex flex-col items-center justify-center min-h-screen bg-white p-5">
 
-<div class="terms-container">
-
-    <!-- HEADER -->
-    <div class="terms-header">
-        <div class="title">
-            <span class="icon">📄</span>
-            <h1>Términos y condiciones</h1>
-        </div>
+    <div class="flex items-center gap-3 mb-4">
+        <h2>Términos y condiciones</h2>
     </div>
 
-    <!-- CARD -->
-    <div class="terms-card">
+    <div class="bg-crema rounded-xl p-8 shadow-lg w-full mb-6" style="max-width: 750px;">
+        
+        <p class="text-sm mb-6 font-semibold" style="line-height: 1.6; color: var(--color-dark); font-family: var(--font-body);">
+            Bienvenido a nuestro simulador. Antes de comenzar, es importante que leas y aceptes nuestros términos y condiciones. Al utilizar nuestro sistema, aceptas los siguientes términos:
+        </p>
 
-        <!-- INTRO -->
-        <div class="intro">
-            Bienvenido a nuestro simulador. Antes de comenzar, es importante que leas y aceptes
-            nuestros términos y condiciones. Al utilizar nuestro sistema, aceptas los siguientes términos:
+        <div class="flex flex-col gap-3 mb-6">
+            
+            <div class="item active bg-white rounded-lg p-5" style="border: 1px solid rgba(39, 30, 34, 0.08); transition: all 0.2s ease;">
+                <div class="question flex items-center justify-between w-full" style="cursor: pointer; user-select: none;">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg">💻</span>
+                        <p class="font-semibold text-base" style="margin: 0; color: var(--color-dark);">Uso del sistema</p>
+                    </div>
+                    <span class="toggle font-bold text-xl" style="color: var(--color-accent); transition: transform 0.2s;">+</span>
+                </div>
+                <div class="answer text-sm mt-3" style="color: var(--color-dark); opacity: 0.85; line-height: 1.6; font-family: var(--font-body); display: block;">
+                    El usuario acepta utilizar esta plataforma únicamente para las funciones autorizadas dentro del sistema, incluyendo la gestión de productos, proveedores, inventario y demás módulos disponibles. El acceso a cada pantalla dependerá de los permisos asignados por el administrador.
+                </div>
+            </div>
+
+            <div class="item bg-white rounded-lg p-5" style="border: 1px solid rgba(39, 30, 34, 0.08); transition: all 0.2s ease;">
+                <div class="question flex items-center justify-between w-full" style="cursor: pointer; user-select: none;">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg">🔐</span>
+                        <p class="font-semibold text-base" style="margin: 0; color: var(--color-dark);">Acceso mediante autenticación</p>
+                    </div>
+                    <span class="toggle font-bold text-xl" style="color: var(--color-accent); transition: transform 0.2s;">+</span>
+                </div>
+                <div class="answer text-sm mt-3" style="color: var(--color-dark); opacity: 0.85; line-height: 1.6; font-family: var(--font-body); display: none;">
+                    El sistema utiliza controladores de autenticación para validar la identidad de los usuarios. Las credenciales serán verificadas automáticamente y el acceso podrá restringirse en caso de intentos no autorizados o actividades sospechosas.
+                </div>
+            </div>
+
+            <div class="item bg-white rounded-lg p-5" style="border: 1px solid rgba(39, 30, 34, 0.08); transition: all 0.2s ease;">
+                <div class="question flex items-center justify-between w-full" style="cursor: pointer; user-select: none;">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg">🖥️</span>
+                        <p class="font-semibold text-base" style="margin: 0; color: var(--color-dark);">Uso de las pantallas</p>
+                    </div>
+                    <span class="toggle font-bold text-xl" style="color: var(--color-accent); transition: transform 0.2s;">+</span>
+                </div>
+                <div class="answer text-sm mt-3" style="color: var(--color-dark); opacity: 0.85; line-height: 1.6; font-family: var(--font-body); display: none;">
+                    Las pantallas y formularios están diseñados exclusivamente para la captura, consulta y administración de información. El usuario se compromete a no modificar, eliminar o alterar información sin autorización previa.
+                </div>
+            </div>
+
+            <div class="item bg-white rounded-lg p-5" style="border: 1px solid rgba(39, 30, 34, 0.08); transition: all 0.2s ease;">
+                <div class="question flex items-center justify-between w-full" style="cursor: pointer; user-select: none;">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg">🛡️</span>
+                        <p class="font-semibold text-base" style="margin: 0; color: var(--color-dark);">Protección de la información</p>
+                    </div>
+                    <span class="toggle font-bold text-xl" style="color: var(--color-accent); transition: transform 0.2s;">+</span>
+                </div>
+                <div class="answer text-sm mt-3" style="color: var(--color-dark); opacity: 0.85; line-height: 1.6; font-family: var(--font-body); display: none;">
+                    Toda la información registrada será almacenada en la base de datos correspondiente. El sistema implementa mecanismos de validación, autenticación y seguridad para proteger los datos contra accesos indebidos o manipulaciones no autorizadas.
+                </div>
+            </div>
+
+            <div class="item bg-white rounded-lg p-5" style="border: 1px solid rgba(39, 30, 34, 0.08); transition: all 0.2s ease;">
+                <div class="question flex items-center justify-between w-full" style="cursor: pointer; user-select: none;">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg">👤</span>
+                        <p class="font-semibold text-base" style="margin: 0; color: var(--color-dark);">Responsabilidad del usuario</p>
+                    </div>
+                    <span class="toggle font-bold text-xl" style="color: var(--color-accent); transition: transform 0.2s;">+</span>
+                </div>
+                <div class="answer text-sm mt-3" style="color: var(--color-dark); opacity: 0.85; line-height: 1.6; font-family: var(--font-body); display: none;">
+                    El usuario es responsable de todas las acciones realizadas desde su cuenta, incluyendo registros, modificaciones y eliminación de información dentro del sistema. Queda prohibido alterar información o acceder a módulos sin autorización.
+                </div>
+            </div>
+
+            <div class="item bg-white rounded-lg p-5" style="border: 1px solid rgba(39, 30, 34, 0.08); transition: all 0.2s ease;">
+                <div class="question flex items-center justify-between w-full" style="cursor: pointer; user-select: none;">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg">⚙️</span>
+                        <p class="font-semibold text-base" style="margin: 0; color: var(--color-dark);">Disponibilidad del sistema</p>
+                    </div>
+                    <span class="toggle font-bold text-xl" style="color: var(--color-accent); transition: transform 0.2s;">+</span>
+                </div>
+                <div class="answer text-sm mt-3" style="color: var(--color-dark); opacity: 0.85; line-height: 1.6; font-family: var(--font-body); display: none;">
+                    Las pantallas y controladores podrán entrar en mantenimiento, actualización o presentar interrupciones temporales sin previo aviso, con el objetivo de mejorar el funcionamiento y seguridad del sistema.
+                </div>
+            </div>
+
+            <div class="item bg-white rounded-lg p-5" style="border: 1px solid rgba(39, 30, 34, 0.08); transition: all 0.2s ease;">
+                <div class="question flex items-center justify-between w-full" style="cursor: pointer; user-select: none;">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg">🚫</span>
+                        <p class="font-semibold text-base" style="margin: 0; color: var(--color-dark);">Restricciones</p>
+                    </div>
+                    <span class="toggle font-bold text-xl" style="color: var(--color-accent); transition: transform 0.2s;">+</span>
+                </div>
+                <div class="answer text-sm mt-3" style="color: var(--color-dark); opacity: 0.85; line-height: 1.6; font-family: var(--font-body); display: none;">
+                    Queda prohibido intentar alterar el funcionamiento de los controladores, manipular formularios, acceder a módulos sin permisos o realizar acciones que afecten la integridad de la base de datos y del sistema.
+                </div>
+            </div>
+
+            <div class="item bg-white rounded-lg p-5" style="border: 1px solid rgba(39, 30, 34, 0.08); transition: all 0.2s ease;">
+                <div class="question flex items-center justify-between w-full" style="cursor: pointer; user-select: none;">
+                    <div class="flex items-center gap-3">
+                        <span class="text-lg">📄</span>
+                        <p class="font-semibold text-base" style="margin: 0; color: var(--color-dark);">Modificaciones del sistema</p>
+                    </div>
+                    <span class="toggle font-bold text-xl" style="color: var(--color-accent); transition: transform 0.2s;">+</span>
+                </div>
+                <div class="answer text-sm mt-3" style="color: var(--color-dark); opacity: 0.85; line-height: 1.6; font-family: var(--font-body); display: none;">
+                    Los desarrolladores podrán modificar pantallas, controladores, formularios y funcionalidades con el fin de mejorar la experiencia, seguridad y rendimiento de la plataforma.
+                </div>
+            </div>
         </div>
-
-        <!-- ACORDEON -->
-        <div class="accordion">
-
-            <!-- ITEM -->
-            <div class="item active">
-                <div class="question">
-                    <span>💻</span>
-                    <p>Uso del sistema</p>
-                    <span class="toggle">+</span>
-                </div>
-
-                <div class="answer">
-                    El usuario acepta utilizar esta plataforma únicamente para las funciones autorizadas dentro del sistema,
-                    incluyendo la gestión de productos, proveedores, inventario y demás módulos disponibles.
-                    El acceso a cada pantalla dependerá de los permisos asignados por el administrador.
-                </div>
-            </div>
-
-            <!-- ITEM -->
-            <div class="item">
-                <div class="question">
-                    <span>🔐</span>
-                    <p>Acceso mediante autenticación</p>
-                    <span class="toggle">+</span>
-                </div>
-
-                <div class="answer">
-                    El sistema utiliza controladores de autenticación para validar la identidad de los usuarios.
-                    Las credenciales serán verificadas automáticamente y el acceso podrá restringirse
-                    en caso de intentos no autorizados o actividades sospechosas.
-                </div>
-            </div>
-
-            <!-- ITEM -->
-            <div class="item">
-                <div class="question">
-                    <span>🖥️</span>
-                    <p>Uso de las pantallas</p>
-                    <span class="toggle">+</span>
-                </div>
-
-                <div class="answer">
-                    Las pantallas y formularios están diseñados exclusivamente para la captura,
-                    consulta y administración de información. El usuario se compromete a no modificar,
-                    eliminar o alterar información sin autorización previa.
-                </div>
-            </div>
-
-            <!-- ITEM -->
-            <div class="item">
-                <div class="question">
-                    <span>🛡️</span>
-                    <p>Protección de la información</p>
-                    <span class="toggle">+</span>
-                </div>
-
-                <div class="answer">
-                    Toda la información registrada será almacenada en la base de datos correspondiente.
-                    El sistema implementa mecanismos de validación, autenticación y seguridad para proteger
-                    los datos contra accesos indebidos o manipulaciones no autorizadas.
-                </div>
-            </div>
-
-            <!-- ITEM -->
-            <div class="item">
-                <div class="question">
-                    <span>👤</span>
-                    <p>Responsabilidad del usuario</p>
-                    <span class="toggle">+</span>
-                </div>
-
-                <div class="answer">
-                    El usuario es responsable de todas las acciones realizadas desde su cuenta,
-                    incluyendo registros, modificaciones y eliminación de información dentro del sistema.
-                    Queda prohibido alterar información o acceder a módulos sin autorización.
-                </div>
-            </div>
-
-            <!-- ITEM -->
-            <div class="item">
-                <div class="question">
-                    <span>⚙️</span>
-                    <p>Disponibilidad del sistema</p>
-                    <span class="toggle">+</span>
-                </div>
-
-                <div class="answer">
-                    Las pantallas y controladores podrán entrar en mantenimiento,
-                    actualización o presentar interrupciones temporales sin previo aviso,
-                    con el objetivo de mejorar el funcionamiento y seguridad del sistema.
-                </div>
-            </div>
-
-            <!-- ITEM -->
-            <div class="item">
-                <div class="question">
-                    <span>🚫</span>
-                    <p>Restricciones</p>
-                    <span class="toggle">+</span>
-                </div>
-
-                <div class="answer">
-                    Queda prohibido intentar alterar el funcionamiento de los controladores,
-                    manipular formularios, acceder a módulos sin permisos o realizar acciones
-                    que afecten la integridad de la base de datos y del sistema.
-                </div>
-            </div>
-
-            <!-- ITEM -->
-            <div class="item">
-                <div class="question">
-                    <span>📄</span>
-                    <p>Modificaciones del sistema</p>
-                    <span class="toggle">+</span>
-                </div>
-
-                <div class="answer">
-                    Los desarrolladores podrán modificar pantallas, controladores,
-                    formularios y funcionalidades con el fin de mejorar la experiencia,
-                    seguridad y rendimiento de la plataforma.
-                </div>
-            </div>
-
-        </div>
-
-        <!-- FORM -->
-        <form action="{{ route('terminos.aceptar') }}" method="POST" class="accept-form">
-
-            @csrf
-
-            <div class="checkbox-container">
-
-                <input
-                    type="checkbox"
-                    id="accept"
-                    name="acepta"
-                >
-
-                <label for="accept">
-                    He leído y acepto los términos y condiciones
-                </label>
-
-            </div>
-
-            @error('acepta')
-                <p style="color:red;">
-                    Debes aceptar los términos y condiciones.
-                </p>
-            @enderror
-
-            <button
-                type="submit"
-                id="btnAceptar"
-                disabled
-            >
-                Aceptar
-            </button>
-
-        </form>
-
     </div>
-
 </div>
+@endsection
 
+@section('scripts')
 <script>
-
-    // ACORDEON
+    // CONTROLADOR DEL ACORDEÓN (PREGUNTA / RESPUESTA)
     document.querySelectorAll(".item").forEach(item => {
+        const question = item.querySelector(".question");
+        const answer = item.querySelector(".answer");
+        const toggleIcon = item.querySelector(".toggle");
 
-        item.querySelector(".question").addEventListener("click", () => {
-
-            item.classList.toggle("active");
-
+        question.addEventListener("click", () => {
+            const isOpen = item.classList.toggle("active");
+            
+            // Manejo dinámico del renderizado nativo
+            answer.style.display = isOpen ? "block" : "none";
+            toggleIcon.textContent = isOpen ? "−" : "+";
+            toggleIcon.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
+            item.style.backgroundColor = isOpen ? "var(--color-info)" : "var(--color-white)";
         });
-
     });
 
-    // BOTON
+    // CONTROLADOR DEL BOTÓN DE ENTRADA
     const checkbox = document.getElementById("accept");
     const button = document.getElementById("btnAceptar");
 
     checkbox.addEventListener("change", () => {
-
-        button.disabled = !checkbox.checked;
-
+        const isChecked = checkbox.checked;
+        button.disabled = !isChecked;
+        
+        // Efecto visual dinámico de deshabilitado/habilitado estilo Tailwind
+        button.style.opacity = isChecked ? "1" : "0.5";
+        button.style.cursor = isChecked ? "pointer" : "not-allowed";
     });
-
 </script>
-
-</body>
-</html>
+@endsection

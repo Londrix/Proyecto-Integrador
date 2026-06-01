@@ -1,186 +1,135 @@
-<!DOCTYPE html>
-<html lang="es">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recursos Servicio</title>
+@section('title', 'Recursos del Servicio | Azzienda')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+@section('styles')
+{{-- Eliminamos Bootstrap y los estilos individuales --}}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+@endsection
 
-    <style>
+@section('content')
+<div class="flex min-h-screen bg-white" style="width: 100vw; overflow-x: hidden;">
 
-        body{
-            background: linear-gradient(90deg, #1c1c1f, #111111);
-            font-family: 'Segoe UI', sans-serif;
-        }
+    <aside class="flex flex-col justify-between p-5" 
+           style="width: 260px; background-color: var(--color-dark); min-height: 100vh; flex-shrink: 0;">
+        <div>
+            <h2 class="uppercase tracking-wider mb-6" style="color: var(--color-info); font-size: 1.8rem; font-family: var(--font-titles);">
+                Azzienda
+            </h2>
 
-        .card-custom{
-            background: #f4f4f4;
-            border: 12px solid #18d7e6;
-            border-radius: 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,.4);
-        }
-
-        .title-main{
-            font-weight: 800;
-            font-size: 2.3rem;
-            color: #000;
-        }
-
-        .alert-custom{
-            background: #ffe9a8;
-            border-radius: 12px;
-            padding: 15px;
-            font-weight: 500;
-            color: #5a4a00;
-        }
-
-        .form-control{
-            height: 45px;
-            border-radius: 10px;
-        }
-
-        .input-group-text{
-            background: white;
-            border-radius: 10px 0 0 10px;
-        }
-
-        .row-item{
-            border-bottom: 1px solid #ddd;
-            padding: 25px 0;
-        }
-
-        .icon{
-            font-size: 28px;
-            width: 60px;
-            height: 60px;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            background: #e7f7f8;
-            border-radius: 15px;
-        }
-
-        .btn-custom{
-            background: #ffb800;
-            border: none;
-            padding: 12px 35px;
-            border-radius: 10px;
-            font-weight: 700;
-            color: white;
-            transition: .3s;
-        }
-
-        .btn-custom:hover{
-            background: #e0a300;
-            transform: scale(1.05);
-        }
-
-    </style>
-
-</head>
-
-<body>
-    <body>
-
-<div class="container py-4">
-
-    <div class="card-custom p-4">
-
-        <div class="d-flex align-items-center gap-3 mb-3">
-            <div class="icon">💼</div>
-            <h1 class="title-main">Recursos Servicio</h1>
+            <ul class="flex flex-col gap-3" style="list-style: none; padding: 0;">
+                <li>
+                    <a href="{{ route('dashboard') }}" class="text-sm font-semibold no-underline rounded-lg flex items-center gap-3 w-full" 
+                       style="color: var(--color-white); padding: 12px 15px; background-color: rgba(255,255,255,0.05); transition: background 0.2s;">
+                        <i class="fa-solid fa-house" style="color: var(--color-accent);"></i> Inicio
+                    </a>
+                </li>
+            </ul>
         </div>
 
-        <div class="alert-custom mb-4">
-            💡 Registra los recursos necesarios para brindar tu servicio de manera sostenible.
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+            <a href="{{ route('perfil.show') }}" class="text-sm font-bold no-underline flex items-center gap-3" 
+               style="color: var(--color-accent); font-family: var(--font-body);">
+                <i class="fa-solid fa-circle-user" style="font-size: 1.2rem;"></i> Perfil
+            </a>
         </div>
+    </aside>
 
-        <form action="{{ route('recursos.servicio.guardar') }}" method="POST">
-            @csrf <div class="row row-item align-items-center">
-                <div class="col-md-6 d-flex align-items-center gap-3">
-                    <div class="icon">💲</div>
-                    <div>
-                        <h5 class="fw-bold">Monto inicial</h5>
-                        <small>Capital inicial para comenzar</small>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="input-group">
-                        <span class="input-group-text">$</span>
-                        <input type="number" name="monto_inicial" class="form-control" placeholder="0.00" required>
-                    </div>
-                </div>
+
+    <main class="flex flex-col items-center justify-center w-full p-5" style="background-color: var(--color-white);">
+
+        <div class="bg-crema rounded-xl p-8 shadow-lg w-full" style="max-width: 700px;">
+
+            <div class="flex items-center gap-3 mb-4" style="border-bottom: 2px solid rgba(39, 30, 34, 0.05); padding-bottom: 15px;">
+                <span style="font-size: 2rem;">💼</span>
+                <h3 style="font-size: 1.6rem; color: var(--color-dark); text-transform: none; margin: 0;">
+                    Recursos Servicio
+                </h3>
             </div>
 
-            <div class="row row-item align-items-center">
-                <div class="col-md-6 d-flex align-items-center gap-3">
-                    <div class="icon">📈</div>
-                    <div>
-                        <h5 class="fw-bold">Flujo mensual estimado</h5>
-                        <small>Ingreso aproximado mensual</small>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="input-group">
-                        <span class="input-group-text">$</span>
-                        <input type="number" name="flujo_mensual" class="form-control" placeholder="0.00" required>
-                    </div>
-                </div>
+            <div class="rounded-lg p-4 mb-5" style="background-color: var(--color-info); border-left: 5px solid #A2EBF3; font-family: var(--font-body); color: var(--color-dark); font-size: 0.95rem; font-weight: 600;">
+                💡 Registra los recursos necesarios para brindar tu servicio de manera sostenible.
             </div>
 
-            <div class="row row-item align-items-center">
-                <div class="col-md-6 d-flex align-items-center gap-3">
-                    <div class="icon">🧾</div>
-                    <div>
-                        <h5 class="fw-bold">Costos fijos</h5>
-                        <small>Gastos mensuales constantes</small>
+            <form action="{{ route('recursos.servicio.guardar') }}" method="POST" class="flex flex-col gap-4">
+                @csrf
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center" style="padding-bottom: 15px; border-bottom: 1px solid rgba(39, 30, 34, 0.04);">
+                    <div class="flex items-center gap-3">
+                        <span style="font-size: 1.3rem; opacity: 0.7;">💲</span>
+                        <div>
+                            <h5 class="font-bold" style="margin: 0; font-size: 1rem; color: var(--color-dark); font-family: var(--font-body);">Monto inicial</h5>
+                            <small class="text-muted" style="font-size: 0.8rem; opacity: 0.7;">Capital inicial para comenzar</small>
+                        </div>
+                    </div>
+                    <div class="relative w-full">
+                        <span class="absolute font-bold" style="left: 15px; top: 50%; transform: translateY(-50%); color: var(--color-dark); opacity: 0.5;">$</span>
+                        <input type="number" step="0.01" name="monto_inicial" class="w-full p-5 border-transparent bg-white rounded-lg input-custom" style="padding-left: 30px;" placeholder="0.00" required>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <div class="input-group">
-                        <span class="input-group-text">$</span>
-                        <input type="number" name="costos_fijos" class="form-control" placeholder="0.00" required>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center" style="padding-bottom: 15px; border-bottom: 1px solid rgba(39, 30, 34, 0.04);">
+                    <div class="flex items-center gap-3">
+                        <span style="font-size: 1.3rem; opacity: 0.7;">📈</span>
+                        <div>
+                            <h5 class="font-bold" style="margin: 0; font-size: 1rem; color: var(--color-dark); font-family: var(--font-body);">Flujo mensual estimado</h5>
+                            <small class="text-muted" style="font-size: 0.8rem; opacity: 0.7;">Ingreso aproximado mensual</small>
+                        </div>
+                    </div>
+                    <div class="relative w-full">
+                        <span class="absolute font-bold" style="left: 15px; top: 50%; transform: translateY(-50%); color: var(--color-dark); opacity: 0.5;">$</span>
+                        <input type="number" step="0.01" name="flujo_mensual" class="w-full p-5 border-transparent bg-white rounded-lg input-custom" style="padding-left: 30px;" placeholder="0.00" required>
                     </div>
                 </div>
-            </div>
 
-            <div class="row row-item align-items-center">
-                <div class="col-md-6 d-flex align-items-center gap-3">
-                    <div class="icon">❓</div>
-                    <div>
-                        <h5 class="fw-bold">¿Requiere materiales?</h5>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center" style="padding-bottom: 15px; border-bottom: 1px solid rgba(39, 30, 34, 0.04);">
+                    <div class="flex items-center gap-3">
+                        <span style="font-size: 1.3rem; opacity: 0.7;">🧾</span>
+                        <div>
+                            <h5 class="font-bold" style="margin: 0; font-size: 1rem; color: var(--color-dark); font-family: var(--font-body);">Costos fijos</h5>
+                            <small class="text-muted" style="font-size: 0.8rem; opacity: 0.7;">Gastos mensuales constantes</small>
+                        </div>
+                    </div>
+                    <div class="relative w-full">
+                        <span class="absolute font-bold" style="left: 15px; top: 50%; transform: translateY(-50%); color: var(--color-dark); opacity: 0.5;">$</span>
+                        <input type="number" step="0.01" name="costos_fijos" class="w-full p-5 border-transparent bg-white rounded-lg input-custom" style="padding-left: 30px;" placeholder="0.00" required>
                     </div>
                 </div>
-                <div class="col-md-6 d-flex gap-4">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="requiere_materiales" value="1" id="si_mat">
-                        <label class="form-check-label" for="si_mat">Sí requiere</label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center" style="padding-bottom: 10px;">
+                    <div class="flex items-center gap-3">
+                        <span style="font-size: 1.3rem; opacity: 0.7;">❓</span>
+                        <h5 class="font-bold" style="margin: 0; font-size: 1rem; color: var(--color-dark); font-family: var(--font-body);">¿Requiere materiales?</h5>
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="requiere_materiales" value="0" id="no_mat" checked>
-                        <label class="form-check-label" for="no_mat">No requiere</label>
+                    
+                    <div class="flex items-center gap-5">
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="requiere_materiales" value="1" id="si_mat" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-accent);">
+                            <label for="si_mat" class="text-sm font-semibold" style="cursor: pointer; color: var(--color-dark);">Sí requiere</label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="requiere_materiales" value="0" id="no_mat" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-accent);" checked>
+                            <label for="no_mat" class="text-sm font-semibold" style="cursor: pointer; color: var(--color-dark);">No requiere</label>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="d-flex justify-content-center gap-4 mt-4">
-                <a href="{{ route('oferta.index') }}" class="btn-custom text-decoration-none d-flex align-items-center">
-                    ⬅ Anterior
-                </a>
+                <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 15px; padding-top: 20px; border-top: 1px solid rgba(39, 30, 34, 0.05);">
+                    
+                    <a href="{{ route('oferta.index') }}" class="text-sm font-bold no-underline rounded-lg text-center btn-custom" 
+                       style="color: var(--color-dark); padding: 10px 20px; border: 1.5px solid var(--color-dark); display: inline-block; min-width: 110px;">
+                        ⬅ Anterior
+                    </a>
+                    
+                    <button type="submit" class="text-sm font-bold rounded-lg btn-custom uppercase tracking-wider" 
+                            style="background-color: var(--color-success); color: var(--color-dark); padding: 11px 24px; border: none; min-width: 130px; font-family: var(--font-titles); font-size: 1.1rem; cursor: pointer;">
+                        Siguiente ➡
+                    </button>
+                </div>
 
-                <button type="submit" class="btn-custom">
-                    Siguiente ➡
-                </button>
-            </div>
-
-        </form> </div>
+            </form> 
+        </div>
+    </main>
 
 </div>
-
-</body>
-</body>
-
-
-</html>
+@endsection

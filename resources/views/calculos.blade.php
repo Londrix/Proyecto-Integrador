@@ -1,150 +1,169 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Cálculos de producto</title>
-    <link rel="stylesheet" href="{{ asset('css/calculos.css') }}">
-</head>
-<body>
+@extends('layouts.app')
 
-<div class="container">
+@section('title', 'Cálculos de Producto | Azzienda')
 
-    <aside class="sidebar">
-        <div class="logo">
-            <div class="triangulo"></div>
-            <span class="marca">Azzienda</span>
+@section('styles')
+{{-- Eliminamos el CSS individual de la vista --}}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+@endsection
+
+@section('content')
+<div class="flex min-h-screen bg-white" style="width: 100vw; overflow-x: hidden;">
+
+    <aside class="flex flex-col justify-between p-5" 
+           style="width: 260px; background-color: var(--color-dark); min-height: 100vh; flex-shrink: 0;">
+        <div>
+            <h2 class="uppercase tracking-wider mb-6" style="color: var(--color-info); font-size: 1.8rem; font-family: var(--font-titles);">
+                Azzienda
+            </h2>
+
+            <ul class="flex flex-col gap-3" style="list-style: none; padding: 0;">
+                <li>
+                    <a href="{{ route('dashboard') }}" class="text-sm font-semibold no-underline rounded-lg flex items-center gap-3 w-full" 
+                       style="color: var(--color-white); padding: 12px 15px; background-color: rgba(255,255,255,0.05); transition: background 0.2s;">
+                        <i class="fa-solid fa-house" style="color: var(--color-accent);"></i> Inicio
+                    </a>
+                </li>
+            </ul>
         </div>
 
-        <nav class="menu">
-            <a href="{{ asset('dashboard') }}">Inicio</a>
-            <a href="{{ asset('empresas') }}">Empresas</a>
-        </nav>
-
-        <div class="user"></div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+            <a href="{{ route('perfil.show') }}" class="text-sm font-bold no-underline flex items-center gap-3" 
+               style="color: var(--color-accent); font-family: var(--font-body);">
+                <i class="fa-solid fa-circle-user" style="font-size: 1.2rem;"></i> Perfil
+            </a>
+        </div>
     </aside>
 
-    <main class="main">
 
-        <h2 class="titulo">Cálculos de producto</h2>
+    <main class="flex flex-col w-full" style="background-color: var(--color-white);">
 
-        <div class="panel">
+        <div class="flex items-center justify-between p-5 w-full" 
+             style="border-bottom: 1px solid rgba(39, 30, 34, 0.08); background-color: var(--color-white);">
+            <h2 style="font-size: 1.5rem; margin: 0; font-family: var(--font-titles);">Azzienda</h2>
+            
+            <a href="{{ route('logout') }}" class="text-sm font-bold no-underline rounded-lg" 
+               style="color: var(--color-dark); padding: 8px 16px; border: 1.5px solid var(--color-dark);"
+               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                Cerrar sesión
+            </a>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                @csrf
+            </form>
+        </div>
 
-            <div class="panel-title">
-                💰 Cálculos del producto
+        <div class="p-8 w-full mx-auto flex flex-col gap-6" style="max-width: 1050px; margin: 0 auto;">
+
+            <div style="border-bottom: 2px solid rgba(39, 30, 34, 0.05); padding-bottom: 15px;">
+                <h3 style="font-size: 1.6rem; color: var(--color-dark); text-transform: none; margin: 0;">
+                    💰 Cálculos del producto
+                </h3>
             </div>
 
-            <div class="panel-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start w-full" style="margin-top: 10px;">
 
-                <div class="card">
-
-                    <div class="card-header">
+                <div class="rounded-xl p-6" style="background-color: var(--color-white); border: 1px solid rgba(39, 30, 34, 0.08); box-shadow: 0 4px 6px rgba(0,0,0,0.01);">
+                    <h4 class="mb-4" style="font-size: 1.2rem; color: var(--color-dark); padding-bottom: 8px; border-bottom: 2px solid var(--color-bg-app); font-family: var(--font-titles); text-transform: uppercase; letter-spacing: 0.5px;">
                         Datos del producto
-                    </div>
+                    </h4>
 
-                    <form action="{{ route('calculos.producto.guardar') }}" method="POST">
+                    <form action="{{ route('calculos.producto.guardar') }}" method="POST" class="flex flex-col gap-4">
                         @csrf
 
-                        <div class="form-row">
-                            <label>Costo total de producción de materiales ($)</label>
-                            <input 
-                                type="number" 
-                                id="js_costo_total" 
-                                name="costo_total" 
-                                value="{{ $totalMateriales }}" 
-                                readonly 
-                                style="background-color: #e9ecef; cursor: not-allowed;"
-                            >
-                            <small style="color: #666; display:block; margin-top:4px;">Arrastrado de tu catálogo de materiales.</small>
+                        <div class="flex flex-col">
+                            <label class="text-sm font-semibold mb-2" style="opacity: 0.8;">Costo total de producción de materiales ($)</label>
+                            <div class="relative w-full">
+                                <span class="absolute font-bold" style="left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.4; color: var(--color-dark);">$</span>
+                                <input type="number" id="js_costo_total" name="costo_total" class="w-full p-5 bg-crema rounded-lg text-muted font-semibold" 
+                                       style="border: none; padding-left: 30px; cursor: not-allowed; color: var(--color-dark); opacity: 0.7;" value="{{ $totalMateriales }}" readonly>
+                            </div>
+                            <small class="italic" style="color: var(--color-dark); opacity: 0.5; display: block; margin-top: 6px; font-size: 0.8rem;">
+                                Arrastrado de tu catálogo de materiales.
+                            </small>
                         </div>
 
-                        <div class="form-row">
-                            <label>Cantidad de unidades a producir</label>
-                            <input 
-                                type="number" 
-                                id="js_cantidad" 
-                                name="cantidad" 
-                                placeholder="Ej: 100"
-                                value="{{ old('cantidad') }}" 
-                                oninput="simularProducto()" 
-                                required
-                            >
+                        <div class="flex flex-col">
+                            <label for="js_cantidad" class="text-sm font-semibold mb-2">Cantidad de unidades a producir</label>
+                            <div class="relative w-full">
+                                <i class="fa-solid fa-boxes-stacked absolute" style="left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.5; color: var(--color-dark);"></i>
+                                <input type="number" id="js_cantidad" name="cantidad" placeholder="Ej: 100" class="w-full p-5 bg-white rounded-lg input-custom" 
+                                       style="border: 1.5px solid rgba(39, 30, 34, 0.12); padding-left: 45px;" value="{{ old('cantidad') }}" oninput="simularProducto()" required>
+                            </div>
                         </div>
 
-                        <div class="form-row">
-                            <label>Margen de ganancias deseado (%)</label>
-                            <input 
-                                type="number" 
-                                id="js_margen" 
-                                name="margen_ganancia" 
-                                placeholder="Ej: 30"
-                                min="0" 
-                                max="99"
-                                value="{{ old('margen_ganancia') }}" 
-                                oninput="simularProducto()" 
-                                required
-                            >
+                        <div class="flex flex-col">
+                            <label for="js_margen" class="text-sm font-semibold mb-2">Margen de ganancias deseado (%)</label>
+                            <div class="relative w-full">
+                                <i class="fa-solid fa-percent absolute" style="left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.5; color: var(--color-dark);"></i>
+                                <input type="number" id="js_margen" name="margen_ganancia" placeholder="Ej: 30" min="0" max="99" class="w-full p-5 bg-white rounded-lg input-custom" 
+                                       style="border: 1.5px solid rgba(39, 30, 34, 0.12); padding-left: 45px;" value="{{ old('margen_ganancia') }}" oninput="simularProducto()" required>
+                            </div>
                         </div>
 
-                        <div class="btn-box" style="margin-top: 20px;">
-                            <button type="submit" class="btn" style="background: #198754; color: white; border: none; padding: 12px 25px; border-radius: 4px; font-weight: bold; cursor: pointer;">
+                        <div style="margin-top: 15px; padding-top: 20px; border-top: 1px solid rgba(39, 30, 34, 0.05);">
+                            <button type="submit" class="text-sm font-bold rounded-lg btn-custom uppercase tracking-wider w-full text-center" 
+                                    style="background-color: var(--color-success); color: var(--color-dark); padding: 12px 24px; border: none; font-family: var(--font-titles); font-size: 1.1rem; cursor: pointer;">
                                 Finalizar y ver resumen ➡
                             </button>
                         </div>
-
                     </form>
-
                 </div>
 
-                <div class="card">
-
-                    <div class="card-header">
-                        Resultados (Vista Previa)
+                <div class="bg-crema rounded-xl p-6 shadow-lg flex flex-col justify-between" style="min-height: 415px;">
+                    <div>
+                        <h4 class="mb-4" style="font-size: 1.2rem; color: var(--color-dark); padding-bottom: 8px; border-bottom: 2px solid rgba(39, 30, 34, 0.05); font-family: var(--font-titles); text-transform: uppercase; letter-spacing: 0.5px;">
+                            Resultados (Vista Previa)
+                        </h4>
+                        
+                        <p class="text-sm" style="font-family: var(--font-body); color: var(--color-dark); opacity: 0.7; margin-bottom: 25px; line-height: 1.4;">
+                            Los siguientes valores se calculan automáticamente simulando el comportamiento de una hoja de cálculo interactiva.
+                        </p>
                     </div>
 
-                    <div class="results">
-
-                        <div class="left">
-                            Costo por unidad:
-                            <br>
-                            <span style="font-size: 1.8rem; color: #18d2e3; font-weight: bold;">
+                    <div class="flex flex-col gap-5">
+                        
+                        <div class="flex items-center justify-between p-4 bg-white rounded-lg" style="border: 1px solid rgba(39, 30, 34, 0.06);">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-calculator" style="color: #4ac6d4; font-size: 1.3rem;"></i>
+                                <span class="text-sm font-semibold" style="color: var(--color-dark);">Costo por unidad:</span>
+                            </div>
+                            <span style="font-size: 1.6rem; color: #18d2e3; font-weight: 700; font-family: var(--font-titles);">
                                 $<span id="lbl_costo_unidad">0.00</span>
                             </span>
                         </div>
 
-                        <div class="divider"></div>
+                        <div class="flex items-center justify-between p-4 bg-white rounded-lg" style="border: 1px solid rgba(39, 30, 34, 0.06);">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-hand-holding-dollar" style="color: #61b15a; font-size: 1.3rem;"></i>
+                                <span class="text-sm font-semibold" style="color: var(--color-dark);">Precio de venta unitario:</span>
+                            </div>
+                            <span style="font-size: 1.6rem; color: var(--color-success); font-weight: 700; font-family: var(--font-titles);">
+                                $<span id="lbl_precio_venta">0.00</span>
+                            </span>
+                        </div>
 
-                        <div class="right">
-
-                            <p style="margin-bottom: 12px;">
-                                Precio de venta unitario:
-                                <br>
-                                <span style="font-size: 1.4rem; color: #198754; font-weight: bold;">
-                                    $<span id="lbl_precio_venta">0.00</span>
-                                </span>
-                            </p>
-
-                            <p>
-                                Ingreso total estimado:
-                                <br>
-                                <span style="font-size: 1.4rem; color: #ffb300; font-weight: bold;">
-                                    $<span id="lbl_ingreso_total">0.00</span>
-                                </span>
-                            </p>
-
+                        <div class="flex items-center justify-between p-4 bg-white rounded-lg" style="border: 1px solid rgba(39, 30, 34, 0.06);">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-chart-line" style="color: #f5ad75; font-size: 1.3rem;"></i>
+                                <span class="text-sm font-semibold" style="color: var(--color-dark);">Ingreso total estimado:</span>
+                            </div>
+                            <span style="font-size: 1.6rem; color: var(--color-accent); font-weight: 700; font-family: var(--font-titles);">
+                                $<span id="lbl_ingreso_total">0.00</span>
+                            </span>
                         </div>
 
                     </div>
-
                 </div>
 
             </div>
 
         </div>
-
     </main>
 
 </div>
+@endsection
 
+@section('scripts')
 <script>
     function simularProducto() {
         // Obtenemos los valores de los inputs
@@ -153,7 +172,12 @@
         const margen = parseFloat(document.getElementById('js_margen').value) || 0;
 
         // Evitamos divisiones entre cero si aún no escriben la cantidad
-        if (cantidad <= 0) return;
+        if (cantidad <= 0) {
+            document.getElementById('lbl_costo_unidad').innerText = "0.00";
+            document.getElementById('lbl_precio_venta').innerText = "0.00";
+            document.getElementById('lbl_ingreso_total').innerText = "0.00";
+            return;
+        }
 
         // formulas para cálculos en tiempo real
         // Costo Unitario = Costo Total / Cantidad
@@ -173,7 +197,10 @@
         document.getElementById('lbl_precio_venta').innerText = precioVentaUnitario.toFixed(2);
         document.getElementById('lbl_ingreso_total').innerText = ingresoTotal.toFixed(2);
     }
-</script>
 
-</body>
-</html>
+    // Ejecutar simulación inicial si hay datos cargados por old()
+    document.addEventListener("DOMContentLoaded", function() {
+        simularProducto();
+    });
+</script>
+@endsection

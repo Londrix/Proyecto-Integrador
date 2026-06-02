@@ -52,7 +52,7 @@
                      style="right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; width: 20px; height: auto; opacity: 0.6; display:none;">
             </div>
 
-            <a href="{{ url('forgot-password') }}" class="text-sm font-semibold mb-4 no-underline" style="color: var(--color-dark); width: fit-content;">
+            <a href="{{ route('proceso') }}" class="text-sm font-semibold mb-4 no-underline" style="color: var(--color-dark); width: fit-content;">
                 ¿Olvidaste tu contraseña?
             </a>
 

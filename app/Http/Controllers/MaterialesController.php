@@ -19,7 +19,7 @@ class MaterialesController extends Controller
         $request->validate([
             'materiales' => 'required|array|min:1',
             'materiales.*.nombre' => 'required|string|max:255',
-            'materiales.*.tipo' => 'required|in:Directo,Indirecto,Utensilio',
+            'materiales.*.tipo' => 'required|in:Directo,Indirectos,Utensilio',
             'materiales.*.cantidad' => 'required|numeric|min:0.01',
             'materiales.*.unidad_medida' => 'required|string|max:50',
             'materiales.*.precio' => 'required|numeric|min:0',

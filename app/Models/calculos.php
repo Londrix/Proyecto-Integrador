@@ -14,4 +14,7 @@ class Calculo extends Model
         'precio_venta',
         'ingreso_total'
     ];
+
+    
 }
+

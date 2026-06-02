@@ -27,7 +27,7 @@ Route::post('/validar-registro', [LoginController::class, 'register'])
 Route::post('/iniciar-sesion', [LoginController::class, 'login'])
     ->name('iniciar-sesion');
 
-Route::get('/logout', [LoginController::class, 'logout'])
+Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
 //ruta del dashboard
@@ -106,3 +106,7 @@ Route::get('/terminos', [TerminosController::class, 'index'])
 
 Route::post('/terminos/aceptar', [TerminosController::class, 'aceptar'])
     ->name('terminos.aceptar');
+
+Route::get('/proceso', function () {
+    return view('proceso');
+})->name('proceso');

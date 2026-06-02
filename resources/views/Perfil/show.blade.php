@@ -142,7 +142,7 @@
                         
                         <button class="text-sm font-bold rounded-lg text-center" 
                                 style="color: var(--color-dark); padding: 10px 16px; border: 1.5px solid var(--color-dark); background: transparent; cursor: pointer; width: fit-content; margin-top: 15px; font-family: var(--font-body);"
-                                onclick="alert('Funcionalidad en desarrollo')">
+                                onclick="window.location.href='{{ route('proceso') }}'">
                             Cambiar contraseña
                         </button>
                     </div>
@@ -159,7 +159,7 @@
                         
                         <button class="text-sm font-bold rounded-lg uppercase tracking-wider" 
                                 style="background-color: #fce8e6; color: #a81c1c; padding: 12px 20px; border: 1.5px solid #f5c2c2; cursor: pointer; width: fit-content; margin-top: 20px; font-family: var(--font-titles);"
-                                onclick="confirmarEliminacion()">
+                                onclick="window.location.href='{{ route('proceso') }}'">
                             Eliminar Cuenta
                         </button>
                     </div>

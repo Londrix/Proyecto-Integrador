@@ -87,7 +87,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full" 
                      style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px;">
 
-                    <div class="bg-white rounded-xl p-5 text-center flex flex-col items-center justify-center btn-custom" 
+                    <div  class="bg-white rounded-xl p-5 text-center flex flex-col items-center justify-center btn-custom" 
                          style="border: 1px solid rgba(39, 30, 34, 0.08); box-shadow: 0 4px 6px rgba(0,0,0,0.02); cursor: pointer; min-height: 180px; transition: transform 0.2s, box-shadow 0.2s;">
                         
                         <div class="mb-3" style="width: 60px; height: 60px; border-radius: 12px; background-color: var(--color-info); display: flex; align-items: center; justify-content: center;">

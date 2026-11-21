@@ -66,7 +66,7 @@ php artisan migrate
 ```bash
 php artisan serve
 ```
-La aplicación estará disponible inmediatamente en tu navegador web en: `http://localhost:8000`
+La aplicación estará disponible inmediatamente en tu navegador web en:
 
 ---
 

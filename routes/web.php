@@ -1,112 +1,66 @@
 <?php
 
+// routes/web.php
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\OfertaController;
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\PerfilController;
-use App\Http\Controllers\EmpresaController;
-use App\Http\Controllers\TerminosController;
-use App\Http\Controllers\FinanzasController;
-use App\Http\Controllers\MaterialesController;
-use App\Http\Controllers\ResumenController;
-use App\Http\Controllers\ServicioController;
-use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\{
+    LoginController, EmpresaController, OfertaController,
+    FinanzasController, MaterialesController, ProductoController,
+    ServicioController, ResumenController, PerfilController, TerminosController
+};
 
-//esta es la ruta principal de la aplicacion
-Route::get('/', function () {
-    return view('welcome');
-});
-
-// Rutas para autenticación
-Route::view('/login', "auth.login")->name('login');
-Route::view('/registro', "auth.registro")->name('registro');
+// Rutas Públicas
+Route::get('/', fn() => view('welcome'))->name('welcome');
+Route::view('/login', 'auth.login')->name('login');
+Route::view('/registro', 'auth.registro')->name('registro');
 
 Route::post('/validar-registro', [LoginController::class, 'register'])
+    ->middleware('throttle:6,1')
     ->name('validar-registro');
 
 Route::post('/iniciar-sesion', [LoginController::class, 'login'])
+    ->middleware('throttle:6,1')
     ->name('iniciar-sesion');
 
-Route::post('/logout', [LoginController::class, 'logout'])
-    ->name('logout');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-//ruta del dashboard
-Route::view('/dashboard', 'dashboard')
-    ->middleware('auth')
-    ->name('dashboard');
-
-//rutas del controlador de ofertas
-Route::get('/oferta', [OfertaController::class, 'index'])
-    ->name('oferta.index');
-
-Route::post('/oferta', [OfertaController::class, 'guardar'])
-    ->name('oferta.guardar');
-
-Route::get('/oferta/{id}', [OfertaController::class, 'show'])
-    ->name('oferta.show');
-
-Route::put('/oferta/{id}', [OfertaController::class, 'update'])
-    ->name('oferta.update');
-
-Route::delete('/oferta/{id}', [OfertaController::class, 'destroy'])
-    ->name('oferta.destroy');
-
-
-// Rutas para el perfil de usuario
+// Rutas Protegidas (Requieren Login Obligatorio)
 Route::middleware(['auth'])->group(function () {
+    Route::view('/dashboard', 'dashboard')->name('dashboard');
 
-    Route::get('/Perfil', [PerfilController::class, 'show'])
-        ->name('perfil.show');
+    // Perfil
+    Route::get('/perfil', [PerfilController::class, 'show'])->name('perfil.show');
+    Route::get('/perfil/editar', [PerfilController::class, 'edit'])->name('perfil.edit');
+    Route::put('/perfil', [PerfilController::class, 'update'])->name('perfil.update');
 
-    Route::get('/perfil/editar', [PerfilController::class, 'edit'])
-        ->name('perfil.edit');
+    // Empresa
+    Route::get('/empresa', [EmpresaController::class, 'index'])->name('empresa.index');
+    Route::post('/empresa', [EmpresaController::class, 'guardar'])->name('empresa.guardar');
 
-    Route::put('/Perfil', [PerfilController::class, 'update'])
-        ->name('perfil.update');
+    // Oferta
+    Route::get('/oferta', [OfertaController::class, 'index'])->name('oferta.index');
+    Route::post('/oferta', [OfertaController::class, 'guardar'])->name('oferta.guardar');
+
+    // Recursos Financieros
+    Route::get('/recursos', [FinanzasController::class, 'index'])->name('recursos.index');
+    Route::post('/recursos-producto/guardar', [FinanzasController::class, 'guardarProducto'])->name('recursos.producto.guardar');
+    Route::post('/recursos-servicio/guardar', [FinanzasController::class, 'guardarServicio'])->name('recursos.servicio.guardar');
+
+    // Materiales
+    Route::get('/materiales', [MaterialesController::class, 'index'])->name('materiales');
+    Route::post('/materiales/guardar', [MaterialesController::class, 'guardar'])->name('materiales.guardar');
+
+    // Simuladores y Motores de Cálculo
+    Route::get('/calculos-producto', [ProductoController::class, 'index'])->name('calculos.producto');
+    Route::post('/calculos-producto', [ProductoController::class, 'calcular'])->name('calculos.producto.guardar');
+
+    Route::get('/calculos-servicio', [ServicioController::class, 'index'])->name('calculos.servicio');
+    Route::post('/calculos-servicio/calcular', [ServicioController::class, 'calcularServicio'])->name('calculos.servicio.calcular');
+
+    // Resumen
+    Route::get('/resumen', [ResumenController::class, 'index'])->name('resumen');
+    Route::get('/resumen/pdf', [ResumenController::class, 'generarPDF'])->name('resumen.pdf');
+
+    // Términos
+    Route::get('/terminos', [TerminosController::class, 'index'])->name('terminos');
+    Route::post('/terminos/aceptar', [TerminosController::class, 'aceptar'])->name('terminos.aceptar');
 });
-
-
-// Rutas para la gestión de empresas
-Route::get('/nombre', [EmpresaController::class, 'index'])
-    ->name('empresa.index');
-
-Route::post('/nombre', [EmpresaController::class, 'guardar'])
-    ->name('empresa.guardar');
-
-// Rutas para la gestión de materiales
-Route::get('/materiales', [MaterialesController::class, 'index'])->name('materiales');
-Route::post('/materiales/guardar', [MaterialesController::class, 'guardar'])->name('materiales.guardar');
-
-//rutas del controlador de finanzas con las vistas de recursos 
-Route::get('/recursos', [FinanzasController::class, 'index'])
-    ->name('recursos.index');
-
-Route::post('/recursos-producto/guardar', [FinanzasController::class, 'guardarProducto'])->name('recursos.producto.guardar');
-Route::post('/recursos-servicio/guardar', [FinanzasController::class, 'guardarServicio'])->name('recursos.servicio.guardar');
-
-// Ruta para mostrar las preguntas frecuentes
-Route::get('/preguntas-frecuentes', function () {
-    return view('preguntasRespuestas');
-});
-
-
-//rutas de los calculos 
-Route::get('/calculos-producto', [ProductoController::class, 'index'])->name('calculos.producto');
-Route::post('/calculos-producto', [ProductoController::class, 'calcular'])->name('calculos.producto.guardar');
-Route::get('/calculos-servicio', [ServicioController::class, 'index'])->name('calculos.servicio');
-Route::post('/calculos-servicio/calcular', [ServicioController::class, 'calcularServicio'])->name('calculos.servicio.calcular');
-
-// Ruta para mostrar el resumen final
-Route::get('/resumen', [ResumenController::class, 'index'])->name('resumen');
-Route::get('/resumen/pdf', [ResumenController::class, 'generarPDF'])->name('resumen.pdf');
-
-// Ruta para mostrar los términos y condiciones
-Route::get('/terminos', [TerminosController::class, 'index'])
-    ->name('terminos');
-
-Route::post('/terminos/aceptar', [TerminosController::class, 'aceptar'])
-    ->name('terminos.aceptar');
-
-Route::get('/proceso', function () {
-    return view('proceso');
-})->name('proceso');

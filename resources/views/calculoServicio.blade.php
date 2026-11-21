@@ -136,13 +136,25 @@
                                 </div>
                             </div>
 
-                            <!-- Input E: Margen de Ganancia -->
+                            {{-- Agregar alerta visual de errores de validación arriba del formulario --}}
+                            @if($errors->any())
+                                <div class="rounded-lg p-4 mb-4 bg-red-100 border border-red-300 text-red-700">
+                                    <ul class="list-disc pl-5">
+                                        @foreach($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+                            
+                            {{-- Input corregido con el name correcto que espera ServicioController --}}
                             <div class="flex flex-col">
                                 <label for="js_margen" class="text-sm font-semibold mb-2">Margen de ganancia deseado (%)</label>
                                 <div class="relative w-full">
                                     <i class="fa-solid fa-percent absolute" style="left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.5; color: var(--color-dark);"></i>
-                                    <input type="number" id="js_margen" name="get_margen" min="0" max="99" placeholder="Ej: 35" 
-                                           class="w-full p-5 bg-white rounded-lg input-custom" style="border: 1.5px solid rgba(39, 30, 34, 0.12); padding-left: 45px;" oninput="calcularSimulacion()" required>
+                                    <input type="number" id="js_margen" name="margen_ganancia" min="0" max="99" step="0.01" placeholder="Ej: 35" 
+                                           class="w-full p-5 bg-white rounded-lg input-custom" style="border: 1.5px solid rgba(39, 30, 34, 0.12); padding-left: 45px;" 
+                                           value="{{ old('margen_ganancia') }}" oninput="calcularSimulacion()" required>
                                 </div>
                             </div>
                         </div>

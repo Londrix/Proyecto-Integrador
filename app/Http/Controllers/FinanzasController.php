@@ -77,13 +77,11 @@ class FinanzasController extends Controller
         'updated_at' => now()
     ]);
 
-    // Redirige según si el servicio requiere materiales o no
     if ($request->requiere_materiales == '1') {
-        // Si Sí requiere materiales, lo mandamos a la vista de materiales
-        return redirect()->route('materiales')->with('success', 'Servicio guardado. Configura tus materiales.');
-    } else {
-        // Si No requiere materiales, lo mandamos directo a la vista de cálculos
-        return redirect()->route('calculos')->with('success', 'Servicio guardado correctamente.');
-    }
+    return redirect()->route('materiales')->with('success', 'Servicio guardado. Configura tus materiales.');
+} else {
+    // Redirigir a calculos.servicio, NO a la ruta inexistente 'calculos'
+    return redirect()->route('calculos.servicio')->with('success', 'Servicio guardado. Procede con el cálculo de tarifas.');
+}
 }
 }

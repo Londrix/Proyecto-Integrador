@@ -9,13 +9,10 @@ class RecursosServicio extends Model
 {
     use HasFactory;
 
- 
+    
     protected $table = 'recursos_servicio';
 
-  
-    protected $primaryKey = 'id_recursos_servicio';
-
-   
+    protected $primaryKey = 'id'; // La migración creó $table->id()
     public $timestamps = true;
 
    
@@ -27,8 +24,8 @@ class RecursosServicio extends Model
     ];
 
    
-    public function empresa()
-    {
-        return $this->belongsTo(Empresa::class, 'id_empresa', 'id');
-    }
+   public function empresa()
+{
+    return $this->belongsTo(Empresa::class, 'id_empresa', 'id_empresa');
+}
 }

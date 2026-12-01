@@ -64,4 +64,12 @@ class Empresa extends Model
     {
         return $this->hasOne(RecursosServicio::class, 'id_empresa', 'id_empresa');
     }
+
+    /**
+     * Historial de simulaciones por día de la empresa.
+     */
+    public function simulacionesDias(): HasMany
+    {
+        return $this->hasMany(SimulacionDia::class, 'id_empresa', 'id_empresa');
+    }
 }

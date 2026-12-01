@@ -1,10 +1,11 @@
 <?php
 
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Materiales extends Model // Cambiado de Material a Materiales
+class Materiales extends Model
 {
     use HasFactory;
 
@@ -16,10 +17,14 @@ class Materiales extends Model // Cambiado de Material a Materiales
         'nombre',
         'tipo',
         'cantidad',
+        'cantidad_disponible',
+        'vida_util_restante',
+        'es_heredado',
         'unidad_medida',
         'precio',
         'costo_total',
         'id_empresa',
+        'numero_dia',
     ];
 
     public function empresa()

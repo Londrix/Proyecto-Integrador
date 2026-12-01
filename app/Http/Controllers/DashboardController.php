@@ -3,66 +3,61 @@
 namespace App\Http\Controllers;
 
 use App\Models\Empresa;
-use App\Models\Oferta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
     /**
-     * Muestra la Vista 4: Dashboard con las tarjetas de empresas.
+     * Muestra el Dashboard con las empresas registradas por el usuario autenticado.
      */
     public function index()
     {
-        // Obtenemos las empresas vinculadas al usuario autenticado
-        $empresas = Empresa::where('id_usuario', Auth::id())->get();
+        $empresas = Empresa::where('id_user', Auth::id())
+            ->with(['ofertas'])
+            ->latest('id_empresa')
+            ->get();
 
         return view('dashboard', compact('empresas'));
     }
 
     /**
-     * Almacena una nueva empresa (Botón "Crear empresa").
+     * Permite seleccionar una empresa existente para continuar su simulación.
      */
-    public function store(Request $request)
+    public function seleccionar($id)
     {
-        $request->validate([
-            'nombre' => 'required|string|max:255',
-            'giro' => 'required|string|max:255',
+        $empresa = Empresa::where('id_user', Auth::id())
+            ->where('id_empresa', $id)
+            ->firstOrFail();
+
+        $oferta = $empresa->ofertas()->latest('id_oferta')->first();
+
+        session([
+            'id_empresa'  => $empresa->id_empresa,
+            'empresa'     => $empresa->nombre,
+            'giro'        => $empresa->giro,
+            'id_oferta'   => $oferta ? $oferta->id_oferta : null,
+            'tipo_oferta' => $oferta ? $oferta->tipo_oferta : null,
         ]);
 
-        Empresa::create([
-            'nombre' => $request->nombre,
-            'giro' => $request->giro,
-            'id_usuario' => Auth::id(),
-        ]);
-
-        return redirect()->route('dashboard.index')->with('success', 'Empresa creada con éxito.');
+        return redirect()->route('resumen');
     }
 
     /**
-     * Muestra el detalle de una empresa (Acceso directo desde la tarjeta).
-     */
-    public function show($id)
-    {
-        // Buscamos por la llave primaria personalizada de tu modelo
-        $empresa = Empresa::with('usuario')->where('id_empresa', $id)->firstOrFail();
-
-        // Verificación de seguridad
-        if ($empresa->id_usuario !== Auth::id()) {
-            abort(403, 'No tienes permiso para ver esta simulación.');
-        }
-
-        return view('empresas.show', compact('empresa'));
-    }
-
-    /**
-     * Ejemplo de método para eliminar (Parte de la administración).
+     * Elimina una empresa y sus datos simulados asociados en cascada.
      */
     public function destroy($id)
     {
-        $empresa = Empresa::where('id_empresa', $id)->where('id_usuario', Auth::id())->firstOrFail();
+        $empresa = Empresa::where('id_empresa', $id)
+            ->where('id_user', Auth::id())
+            ->firstOrFail();
+
         $empresa->delete();
 
-        return redirect()->route('dashboard.index')->with('success', 'Simulación eliminada.');
+        if (session('id_empresa') == $id) {
+            session()->forget(['id_empresa', 'empresa', 'giro', 'id_oferta', 'tipo_oferta']);
+        }
+
+        return redirect()->route('dashboard')->with('success', 'Simulación eliminada correctamente.');
     }
 }

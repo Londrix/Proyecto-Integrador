@@ -32,6 +32,11 @@ class Oferta extends Model
         return $this->belongsTo(Empresa::class, 'id_empresa'); 
     }
 
+    public function simulacionesDias()
+    {
+        return $this->hasMany(SimulacionDia::class, 'id_oferta', 'id_oferta');
+    }
+
     
     public $timestamps = true;
 }

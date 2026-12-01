@@ -70,6 +70,16 @@
                     <form action="{{ route('calculos.producto.guardar') }}" method="POST" class="flex flex-col gap-4">
                         @csrf
 
+                        @if($errors->any())
+                            <div class="rounded-lg p-4 bg-red-100 border border-red-300 text-red-700 text-sm">
+                                <ul class="list-disc pl-5">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
                         <div class="flex flex-col">
                             <label class="text-sm font-semibold mb-2" style="opacity: 0.8;">Costo total de producción de materiales ($)</label>
                             <div class="relative w-full">
@@ -78,25 +88,28 @@
                                        style="border: none; padding-left: 30px; cursor: not-allowed; color: var(--color-dark); opacity: 0.7;" value="{{ $totalMateriales }}" readonly>
                             </div>
                             <small class="italic" style="color: var(--color-dark); opacity: 0.5; display: block; margin-top: 6px; font-size: 0.8rem;">
-                                Arrastrado de tu catálogo de materiales.
+                                Inversión total en materiales del lote.
                             </small>
                         </div>
 
                         <div class="flex flex-col">
-                            <label for="js_cantidad" class="text-sm font-semibold mb-2">Cantidad de unidades a producir</label>
+                            <label for="js_cantidad" class="text-sm font-semibold mb-2">Cantidad de unidades a producir con este lote</label>
                             <div class="relative w-full">
                                 <i class="fa-solid fa-boxes-stacked absolute" style="left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.5; color: var(--color-dark);"></i>
-                                <input type="number" id="js_cantidad" name="cantidad" placeholder="Ej: 100" class="w-full p-5 bg-white rounded-lg input-custom" 
-                                       style="border: 1.5px solid rgba(39, 30, 34, 0.12); padding-left: 45px;" value="{{ old('cantidad') }}" oninput="simularProducto()" required>
+                                <input type="number" id="js_cantidad" name="cantidad" step="1" min="1" placeholder="Ej: 1 si los materiales son de una sola pieza, o ej. 50 para un lote" class="w-full p-5 bg-white rounded-lg input-custom" 
+                                       style="border: 1.5px solid rgba(39, 30, 34, 0.12); padding-left: 45px;" value="{{ old('cantidad', 1) }}" oninput="simularProducto()" required>
                             </div>
+                            <small class="italic" style="color: var(--color-dark); opacity: 0.5; display: block; margin-top: 4px; font-size: 0.8rem;">
+                                Divide el costo total de materiales entre el número de unidades resultantes.
+                            </small>
                         </div>
 
                         <div class="flex flex-col">
                             <label for="js_margen" class="text-sm font-semibold mb-2">Margen de ganancias deseado (%)</label>
                             <div class="relative w-full">
                                 <i class="fa-solid fa-percent absolute" style="left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.5; color: var(--color-dark);"></i>
-                                <input type="number" id="js_margen" name="margen_ganancia" placeholder="Ej: 30" min="0" max="99" class="w-full p-5 bg-white rounded-lg input-custom" 
-                                       style="border: 1.5px solid rgba(39, 30, 34, 0.12); padding-left: 45px;" value="{{ old('margen_ganancia') }}" oninput="simularProducto()" required>
+                                <input type="number" id="js_margen" name="margen_ganancia" placeholder="Ej: 30" min="0" max="99" step="0.01" class="w-full p-5 bg-white rounded-lg input-custom" 
+                                       style="border: 1.5px solid rgba(39, 30, 34, 0.12); padding-left: 45px;" value="{{ old('margen_ganancia', 30) }}" oninput="simularProducto()" required>
                             </div>
                         </div>
 

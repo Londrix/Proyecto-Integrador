@@ -4,39 +4,46 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Empresa;
+use Illuminate\Support\Facades\Auth;
 
 class EmpresaController extends Controller
 {
-    //funcion index para mostrar la vista de crear empresa
+    /**
+     * Muestra la vista para crear una empresa.
+     */
     public function index()
     {
         return view('nombre');
     }
 
-    //funcion guardar para validar y guardar la empresa en la base de datos
+    /**
+     * Valida y almacena una nueva empresa para el usuario autenticado.
+     * Limpia la sesión de simulaciones anteriores para evitar contaminación de datos.
+     */
     public function guardar(Request $request)
-{
-    // Validamos los datos de entrada
-    $request->validate([
-        'empresa' => 'required|string|max:100',
-        'giro' => 'required|string|max:100',
-    ]);
+    {
+        $request->validate([
+            'empresa' => 'required|string|max:100',
+            'giro'    => 'required|in:Industrial,Comercial,Servicios',
+        ]);
 
-    // Guardamos la empresa en la base de datos, asociándola al usuario autenticado
-    Empresa::create([
-        'nombre'     => $request->empresa,
-        'giro'       => $request->giro,
-        'id_user' => auth()->id(), // <--- Esto recupera el ID del usuario logueado
-    ]);
+        $empresa = Empresa::create([
+            'nombre'  => $request->empresa,
+            'giro'    => $request->giro,
+            'id_user' => Auth::id(),
+        ]);
 
+        // Evitar contaminación de datos entre simulaciones anteriores
+        session()->forget(['id_oferta', 'tipo_oferta', 'cantidad_unidades', 'total_materiales']);
 
-    // Guardamos el nombre de la empresa y el giro en la sesión para usarlos en los siguientes pasos
-    session([
-        'empresa' => $request->empresa,
-        'giro' => $request->giro,
-    ]);
+        // Establecer la empresa activa en la sesión del usuario
+        session([
+            'id_empresa' => $empresa->id_empresa,
+            'empresa'    => $empresa->nombre,
+            'giro'       => $empresa->giro,
+        ]);
 
-    // Redirigimos al usuario a la siguiente vista (oferta) después de guardar la empresa
-    return redirect()->route('oferta.index');
-}
+        return redirect()->route('oferta.index')
+            ->with('success', 'Empresa creada exitosamente. Configura tu oferta comercial.');
+    }
 }

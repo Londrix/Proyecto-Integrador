@@ -3,64 +3,134 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Empresa;
 use App\Models\Oferta;
+use App\Models\Materiales;
+use App\Models\RecursosProducto;
+use App\Services\FinancialSimulatorService;
 
 class ProductoController extends Controller
 {
-    // Función para mostrar la vista de cálculos y pasar el total de materiales
-    public function index()
+    protected FinancialSimulatorService $simulator;
+
+    public function __construct(FinancialSimulatorService $simulator)
     {
-        // Recuperamos el ID de la empresa desde la sesión
-        $id_empresa = session('id_empresa');
-
-        if (!$id_empresa) {
-            return redirect()->route('empresa.index')->with('error', 'Por favor, selecciona una empresa primero.');
-        }
-
-        // Sumamos el valor total real de los materiales de la empresa (cantidad * precio)
-        $totalMateriales = DB::table('materiales')
-            ->where('id_empresa', $id_empresa)
-            ->selectRaw('SUM(cantidad * precio) as total')
-            ->value('total') ?? 0;
-
-        return view('calculos', compact('totalMateriales'));
+        $this->simulator = $simulator;
     }
 
-    // Función para procesar el formulario de cálculos, validar y guardar el precio final
+    /**
+     * Muestra la vista interactiva de cálculos de producto para el día actual.
+     */
+    public function index()
+    {
+        $idEmpresa = session('id_empresa');
+        $empresa = Empresa::where('id_user', Auth::id())
+            ->when($idEmpresa, fn($q) => $q->where('id_empresa', $idEmpresa))
+            ->latest('id_empresa')
+            ->first();
+
+        if (!$empresa) {
+            return redirect()->route('empresa.index')
+                ->with('error', 'Por favor, selecciona o crea una empresa primero.');
+        }
+
+        $diaActual = (int) session('dia_simulacion', 1);
+
+        // Materiales correspondientes a la jornada actual
+        $materialesDia = Materiales::where('id_empresa', $empresa->id_empresa)
+            ->where(function ($q) use ($diaActual) {
+                $q->where('numero_dia', $diaActual)->orWhereNull('numero_dia');
+            })
+            ->get();
+
+        // Inversión en insumos del día (nuevos e inventario activo)
+        $totalMateriales = (float) $materialesDia->where('es_heredado', false)->sum('costo_total');
+        if ($totalMateriales <= 0) {
+            // Si todo es heredado, el costo base de materiales para la producción
+            $totalMateriales = (float) $materialesDia->sum('costo_total');
+        }
+
+        $recurso = RecursosProducto::where('id_empresa', $empresa->id_empresa)->first();
+        $costosFijos = $recurso ? (float)$recurso->costos_fijos : 0.0;
+
+        return view('calculos', compact('totalMateriales', 'costosFijos', 'diaActual'));
+    }
+
+    /**
+     * Procesa, valida y persiste las métricas financieras del producto para la jornada activa.
+     */
     public function calcular(Request $request)
     {
-        // Validamos las entradas numéricas
         $request->validate([
-            'cantidad' => 'required|numeric|min:1',
+            'cantidad'        => 'required|numeric|min:0.01',
             'margen_ganancia' => 'required|numeric|min:0|max:99.99',
         ]);
 
-        $id_empresa = session('id_empresa');
-        $id_oferta = session('id_oferta');
+        $idEmpresa = session('id_empresa');
+        $idOferta  = session('id_oferta');
 
-        // Volvemos a calcular el costo base de materiales de respaldo en el backend
-        $totalMateriales = DB::table('materiales')
-            ->where('id_empresa', $id_empresa)
-            ->selectRaw('SUM(cantidad * precio) as total')
-            ->value('total') ?? 0;
+        $empresa = Empresa::where('id_user', Auth::id())
+            ->when($idEmpresa, fn($q) => $q->where('id_empresa', $idEmpresa))
+            ->latest('id_empresa')
+            ->first();
 
-        // Calculamos el costo unitario y el precio de venta con margen
-        $costoUnidad = $totalMateriales / $request->cantidad;
-        
-        $factorMargen = 100 - $request->margen_ganancia;
-        $precioVentaUnitario = ($costoUnidad / $factorMargen) * 100;
+        if (!$empresa) {
+            return redirect()->route('empresa.index')
+                ->with('error', 'Sesión expirada o empresa no válida.');
+        }
 
-        // Actualizamos la oferta con el costo total, margen y precio de venta calculados
-        // Aquí también podríamos actualizar el costo total de la oferta si es necesario
-        DB::table('oferta')->where('id_oferta', $id_oferta)->update([
-            'costo_total' => $totalMateriales, // Costo total de fabricación
-            'margen_ganancia' => $request->margen_ganancia,
-            'precio_venta' => $precioVentaUnitario, // Precio unitario final
-            'updated_at' => now()
+        $oferta = Oferta::where('id_empresa', $empresa->id_empresa)
+            ->when($idOferta, fn($q) => $q->where('id_oferta', $idOferta))
+            ->latest('id_oferta')
+            ->first();
+
+        if (!$oferta) {
+            return redirect()->route('oferta.index')
+                ->with('error', 'No se encontró la oferta activa.');
+        }
+
+        $diaActual = (int) session('dia_simulacion', 1);
+
+        // Materiales del día actual
+        $materialesDia = Materiales::where('id_empresa', $empresa->id_empresa)
+            ->where(function ($q) use ($diaActual) {
+                $q->where('numero_dia', $diaActual)->orWhereNull('numero_dia');
+            })
+            ->get();
+
+        $totalMateriales = (float) $materialesDia->where('es_heredado', false)->sum('costo_total');
+        if ($totalMateriales <= 0) {
+            $totalMateriales = (float) $materialesDia->sum('costo_total');
+        }
+
+        $recurso = RecursosProducto::where('id_empresa', $empresa->id_empresa)->first();
+        $costosFijos = $recurso ? (float)$recurso->costos_fijos : 0.0;
+
+        $cantidad = (float) $request->cantidad;
+        $margen   = (float) $request->margen_ganancia;
+
+        // Ejecutar motor de cálculo financiero centralizado
+        $calculos = $this->simulator->calcularProducto($totalMateriales, $costosFijos, $cantidad, $margen);
+
+        // Actualizar la oferta con los valores de la jornada actual
+        $oferta->update([
+            'costo_total'     => $calculos['costo_unitario'],
+            'margen_ganancia' => $calculos['margen_ganancia'],
+            'precio_venta'    => $calculos['precio_venta_unitario'],
         ]);
 
-        // Redirigimos a la vista de resumen con un mensaje de éxito
-        return redirect()->route('resumen')->with('success', '¡Simulación de producto completada con éxito!');
+        // Guardar detalles del lote en sesión
+        session([
+            'cantidad_lote'             => $cantidad,
+            'costo_lote_total'          => $calculos['costo_total_materiales'],
+            'costo_unitario'            => $calculos['costo_unitario'],
+            'precio_venta_unitario'     => $calculos['precio_venta_unitario'],
+            'ingreso_total_estimado'    => $calculos['ingreso_total'],
+            'punto_equilibrio_unidades' => $calculos['punto_equilibrio_unidades'],
+        ]);
+
+        return redirect()->route('resumen')
+            ->with('success', "¡Cálculos del Día {$diaActual} completados exitosamente!");
     }
 }

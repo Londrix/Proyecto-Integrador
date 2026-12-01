@@ -60,6 +60,18 @@
 
         <div class="p-8 w-full mx-auto flex flex-col gap-6" style="max-width: 1100px; margin: 0 auto;">
 
+            @if(session('success'))
+                <div class="rounded-xl p-4 font-bold text-sm" style="background-color: #d1e7dd; color: #0f5132; border: 1.5px solid #badbcc;">
+                    ✔ {{ session('success') }}
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="rounded-xl p-4 font-bold text-sm" style="background-color: #fce8e6; color: #a81c1c; border: 1.5px solid #f5c2c2;">
+                    ⚠️ {{ session('error') }}
+                </div>
+            @endif
+
             <div class="bg-crema rounded-xl p-8 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 w-full">
                 <div class="flex flex-col gap-1">
                     <h2 style="margin: 0; font-size: 1.8rem; color: var(--color-dark); text-transform: none;">
@@ -70,7 +82,7 @@
                     </p>
                 </div>
 
-                <a href="{{ asset('nombre') }}" class="no-underline">
+                <a href="{{ route('empresa.index') }}" class="no-underline">
                     <button class="btn-custom font-bold uppercase tracking-wider rounded-lg" 
                             style="background-color: var(--color-accent); color: var(--color-white); padding: 12px 24px; border: none; font-family: var(--font-titles); font-size: 1.1rem; cursor: pointer; display: inline-block;">
                         + Crear empresa
@@ -84,24 +96,49 @@
                     Tus simulaciones
                 </h3>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full" 
-                     style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px;">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 w-full" 
+                     style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 20px;">
 
-                    <div  class="bg-white rounded-xl p-5 text-center flex flex-col items-center justify-center btn-custom" 
-                         style="border: 1px solid rgba(39, 30, 34, 0.08); box-shadow: 0 4px 6px rgba(0,0,0,0.02); cursor: pointer; min-height: 180px; transition: transform 0.2s, box-shadow 0.2s;">
-                        
-                        <div class="mb-3" style="width: 60px; height: 60px; border-radius: 12px; background-color: var(--color-info); display: flex; align-items: center; justify-content: center;">
-                            <i class="fa-solid fa-building" style="color: #4ac6d4; font-size: 1.6rem;"></i>
+                    @forelse($empresas ?? [] as $emp)
+                        <div class="bg-white rounded-xl p-5 text-center flex flex-col items-center justify-between btn-custom relative" 
+                             style="border: 1px solid rgba(39, 30, 34, 0.08); box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 200px; transition: transform 0.2s, box-shadow 0.2s;">
+                            
+                            <div class="flex flex-col items-center cursor-pointer w-full" onclick="window.location.href='{{ route('dashboard.seleccionar', $emp->id_empresa) }}'">
+                                <div class="mb-3" style="width: 55px; height: 55px; border-radius: 12px; background-color: var(--color-info); display: flex; align-items: center; justify-content: center;">
+                                    <i class="fa-solid fa-building" style="color: #4ac6d4; font-size: 1.5rem;"></i>
+                                </div>
+                                
+                                <span class="font-bold text-base mb-1" style="color: var(--color-dark); font-family: var(--font-body);">
+                                    {{ $emp->nombre }}
+                                </span>
+                                
+                                <span class="text-xs uppercase px-2 py-0.5 rounded font-semibold" style="background-color: var(--color-bg-app); color: var(--color-dark); opacity: 0.8;">
+                                    {{ $emp->giro }}
+                                </span>
+                                
+                                <small class="text-muted italic" style="font-size: 0.8rem; margin-top: 10px; color: var(--color-accent); font-weight: 600;">
+                                    Ver resumen ejecutivo ➡
+                                </small>
+                            </div>
+
+                            <form action="{{ route('dashboard.empresa.destroy', $emp->id_empresa) }}" method="POST" 
+                                  onsubmit="return confirm('¿Seguro que deseas eliminar esta simulación y todos sus datos?')" 
+                                  style="margin-top: 12px; border-top: 1px solid rgba(39, 30, 34, 0.05); width: 100%; padding-top: 8px;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" style="background: none; border: none; color: #a81c1c; font-size: 0.75rem; cursor: pointer; opacity: 0.7;">
+                                    <i class="fa-solid fa-trash-can"></i> Eliminar
+                                </button>
+                            </form>
                         </div>
-                        
-                        <span class="font-bold text-base" style="color: var(--color-dark); font-family: var(--font-body);">
-                            Empresa 1
-                        </span>
-                        
-                        <small class="text-muted italic" style="font-size: 0.8rem; margin-top: 5px;">
-                            Ver pasos de conformación
-                        </small>
-                    </div>
+                    @empty
+                        <div class="col-span-full p-8 text-center bg-white rounded-xl" style="border: 1px dashed rgba(39, 30, 34, 0.15);">
+                            <p class="text-muted" style="margin: 0; font-size: 1rem;">Aún no tienes simulaciones creadas.</p>
+                            <a href="{{ route('empresa.index') }}" class="font-bold mt-2 inline-block no-underline" style="color: var(--color-accent);">
+                                + Crear tu primera empresa
+                            </a>
+                        </div>
+                    @endforelse
 
                 </div>
             </div>
